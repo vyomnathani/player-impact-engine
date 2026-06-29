@@ -1,0 +1,4 @@
+pandas>=2.0
+numpy>=1.24
+understatapi>=0.5      # network ingestion only; analysis core needs just pandas+numpy
+pytest>=7.0            # to run the test suite

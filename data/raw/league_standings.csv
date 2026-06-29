@@ -1,0 +1,393 @@
+league,season,team,points
+Bundesliga,2014,Augsburg,49
+Bundesliga,2014,Bayer Leverkusen,61
+Bundesliga,2014,Bayern Munich,79
+Bundesliga,2014,Borussia Dortmund,46
+Bundesliga,2014,Borussia M.Gladbach,66
+Bundesliga,2014,Eintracht Frankfurt,43
+Bundesliga,2014,FC Cologne,40
+Bundesliga,2014,Freiburg,34
+Bundesliga,2014,Hamburger SV,35
+Bundesliga,2014,Hannover 96,37
+Bundesliga,2014,Hertha Berlin,35
+Bundesliga,2014,Hoffenheim,44
+Bundesliga,2014,Mainz 05,40
+Bundesliga,2014,Paderborn,31
+Bundesliga,2014,Schalke 04,48
+Bundesliga,2014,VfB Stuttgart,36
+Bundesliga,2014,Werder Bremen,43
+Bundesliga,2014,Wolfsburg,69
+Bundesliga,2015,Augsburg,38
+Bundesliga,2015,Bayer Leverkusen,60
+Bundesliga,2015,Bayern Munich,88
+Bundesliga,2015,Borussia Dortmund,78
+Bundesliga,2015,Borussia M.Gladbach,55
+Bundesliga,2015,Darmstadt,38
+Bundesliga,2015,Eintracht Frankfurt,36
+Bundesliga,2015,FC Cologne,43
+Bundesliga,2015,Hamburger SV,41
+Bundesliga,2015,Hannover 96,25
+Bundesliga,2015,Hertha Berlin,50
+Bundesliga,2015,Hoffenheim,37
+Bundesliga,2015,Ingolstadt,40
+Bundesliga,2015,Mainz 05,50
+Bundesliga,2015,Schalke 04,52
+Bundesliga,2015,VfB Stuttgart,33
+Bundesliga,2015,Werder Bremen,38
+Bundesliga,2015,Wolfsburg,45
+Bundesliga,2016,Augsburg,38
+Bundesliga,2016,Bayer Leverkusen,41
+Bundesliga,2016,Bayern Munich,82
+Bundesliga,2016,Borussia Dortmund,64
+Bundesliga,2016,Borussia M.Gladbach,45
+Bundesliga,2016,Darmstadt,25
+Bundesliga,2016,Eintracht Frankfurt,42
+Bundesliga,2016,FC Cologne,49
+Bundesliga,2016,Freiburg,48
+Bundesliga,2016,Hamburger SV,38
+Bundesliga,2016,Hertha Berlin,49
+Bundesliga,2016,Hoffenheim,62
+Bundesliga,2016,Ingolstadt,32
+Bundesliga,2016,Mainz 05,37
+Bundesliga,2016,RasenBallsport Leipzig,67
+Bundesliga,2016,Schalke 04,43
+Bundesliga,2016,Werder Bremen,45
+Bundesliga,2016,Wolfsburg,37
+Bundesliga,2017,Augsburg,41
+Bundesliga,2017,Bayer Leverkusen,55
+Bundesliga,2017,Bayern Munich,84
+Bundesliga,2017,Borussia Dortmund,55
+Bundesliga,2017,Borussia M.Gladbach,47
+Bundesliga,2017,Eintracht Frankfurt,49
+Bundesliga,2017,FC Cologne,22
+Bundesliga,2017,Freiburg,36
+Bundesliga,2017,Hamburger SV,31
+Bundesliga,2017,Hannover 96,39
+Bundesliga,2017,Hertha Berlin,43
+Bundesliga,2017,Hoffenheim,55
+Bundesliga,2017,Mainz 05,36
+Bundesliga,2017,RasenBallsport Leipzig,53
+Bundesliga,2017,Schalke 04,63
+Bundesliga,2017,VfB Stuttgart,51
+Bundesliga,2017,Werder Bremen,42
+Bundesliga,2017,Wolfsburg,33
+EPL,2014,Arsenal,75
+EPL,2014,Aston Villa,38
+EPL,2014,Burnley,33
+EPL,2014,Chelsea,87
+EPL,2014,Crystal Palace,48
+EPL,2014,Everton,47
+EPL,2014,Hull,35
+EPL,2014,Leicester,41
+EPL,2014,Liverpool,62
+EPL,2014,Manchester City,79
+EPL,2014,Manchester United,70
+EPL,2014,Newcastle United,39
+EPL,2014,Queens Park Rangers,30
+EPL,2014,Southampton,60
+EPL,2014,Stoke,54
+EPL,2014,Sunderland,38
+EPL,2014,Swansea,56
+EPL,2014,Tottenham,64
+EPL,2014,West Bromwich Albion,44
+EPL,2014,West Ham,47
+EPL,2015,Arsenal,71
+EPL,2015,Aston Villa,17
+EPL,2015,Bournemouth,42
+EPL,2015,Chelsea,50
+EPL,2015,Crystal Palace,42
+EPL,2015,Everton,47
+EPL,2015,Leicester,81
+EPL,2015,Liverpool,60
+EPL,2015,Manchester City,66
+EPL,2015,Manchester United,66
+EPL,2015,Newcastle United,37
+EPL,2015,Norwich,34
+EPL,2015,Southampton,63
+EPL,2015,Stoke,51
+EPL,2015,Sunderland,39
+EPL,2015,Swansea,47
+EPL,2015,Tottenham,70
+EPL,2015,Watford,45
+EPL,2015,West Bromwich Albion,43
+EPL,2015,West Ham,62
+EPL,2016,Arsenal,75
+EPL,2016,Bournemouth,46
+EPL,2016,Burnley,40
+EPL,2016,Chelsea,93
+EPL,2016,Crystal Palace,41
+EPL,2016,Everton,61
+EPL,2016,Hull,34
+EPL,2016,Leicester,44
+EPL,2016,Liverpool,76
+EPL,2016,Manchester City,78
+EPL,2016,Manchester United,69
+EPL,2016,Middlesbrough,28
+EPL,2016,Southampton,46
+EPL,2016,Stoke,44
+EPL,2016,Sunderland,24
+EPL,2016,Swansea,41
+EPL,2016,Tottenham,86
+EPL,2016,Watford,40
+EPL,2016,West Bromwich Albion,45
+EPL,2016,West Ham,45
+EPL,2017,Arsenal,63
+EPL,2017,Bournemouth,44
+EPL,2017,Brighton,40
+EPL,2017,Burnley,54
+EPL,2017,Chelsea,70
+EPL,2017,Crystal Palace,44
+EPL,2017,Everton,49
+EPL,2017,Huddersfield,37
+EPL,2017,Leicester,47
+EPL,2017,Liverpool,75
+EPL,2017,Manchester City,100
+EPL,2017,Manchester United,81
+EPL,2017,Newcastle United,44
+EPL,2017,Southampton,36
+EPL,2017,Stoke,33
+EPL,2017,Swansea,33
+EPL,2017,Tottenham,77
+EPL,2017,Watford,41
+EPL,2017,West Bromwich Albion,31
+EPL,2017,West Ham,42
+La_Liga,2014,Almeria,32
+La_Liga,2014,Athletic Club,55
+La_Liga,2014,Atletico Madrid,78
+La_Liga,2014,Barcelona,94
+La_Liga,2014,Celta Vigo,51
+La_Liga,2014,Cordoba,20
+La_Liga,2014,Deportivo La Coruna,35
+La_Liga,2014,Eibar,35
+La_Liga,2014,Elche,41
+La_Liga,2014,Espanyol,49
+La_Liga,2014,Getafe,37
+La_Liga,2014,Granada,35
+La_Liga,2014,Levante,37
+La_Liga,2014,Malaga,50
+La_Liga,2014,Rayo Vallecano,49
+La_Liga,2014,Real Madrid,92
+La_Liga,2014,Real Sociedad,46
+La_Liga,2014,Sevilla,76
+La_Liga,2014,Valencia,77
+La_Liga,2014,Villarreal,60
+La_Liga,2015,Athletic Club,62
+La_Liga,2015,Atletico Madrid,88
+La_Liga,2015,Barcelona,91
+La_Liga,2015,Celta Vigo,60
+La_Liga,2015,Deportivo La Coruna,42
+La_Liga,2015,Eibar,43
+La_Liga,2015,Espanyol,43
+La_Liga,2015,Getafe,36
+La_Liga,2015,Granada,39
+La_Liga,2015,Las Palmas,44
+La_Liga,2015,Levante,32
+La_Liga,2015,Malaga,48
+La_Liga,2015,Rayo Vallecano,38
+La_Liga,2015,Real Betis,45
+La_Liga,2015,Real Madrid,90
+La_Liga,2015,Real Sociedad,48
+La_Liga,2015,Sevilla,52
+La_Liga,2015,Sporting Gijon,39
+La_Liga,2015,Valencia,44
+La_Liga,2015,Villarreal,64
+La_Liga,2016,Alaves,55
+La_Liga,2016,Athletic Club,63
+La_Liga,2016,Atletico Madrid,78
+La_Liga,2016,Barcelona,90
+La_Liga,2016,Celta Vigo,45
+La_Liga,2016,Deportivo La Coruna,36
+La_Liga,2016,Eibar,54
+La_Liga,2016,Espanyol,56
+La_Liga,2016,Granada,20
+La_Liga,2016,Las Palmas,39
+La_Liga,2016,Leganes,35
+La_Liga,2016,Malaga,46
+La_Liga,2016,Osasuna,22
+La_Liga,2016,Real Betis,39
+La_Liga,2016,Real Madrid,93
+La_Liga,2016,Real Sociedad,64
+La_Liga,2016,Sevilla,72
+La_Liga,2016,Sporting Gijon,31
+La_Liga,2016,Valencia,46
+La_Liga,2016,Villarreal,67
+La_Liga,2017,Alaves,47
+La_Liga,2017,Athletic Club,43
+La_Liga,2017,Atletico Madrid,79
+La_Liga,2017,Barcelona,93
+La_Liga,2017,Celta Vigo,49
+La_Liga,2017,Deportivo La Coruna,29
+La_Liga,2017,Eibar,51
+La_Liga,2017,Espanyol,49
+La_Liga,2017,Getafe,55
+La_Liga,2017,Girona,51
+La_Liga,2017,Las Palmas,22
+La_Liga,2017,Leganes,43
+La_Liga,2017,Levante,46
+La_Liga,2017,Malaga,20
+La_Liga,2017,Real Betis,60
+La_Liga,2017,Real Madrid,76
+La_Liga,2017,Real Sociedad,49
+La_Liga,2017,Sevilla,58
+La_Liga,2017,Valencia,73
+La_Liga,2017,Villarreal,61
+Ligue_1,2014,Bordeaux,63
+Ligue_1,2014,Caen,46
+Ligue_1,2014,Evian Thonon Gaillard,37
+Ligue_1,2014,Guingamp,49
+Ligue_1,2014,Lens,29
+Ligue_1,2014,Lille,56
+Ligue_1,2014,Lorient,43
+Ligue_1,2014,Lyon,75
+Ligue_1,2014,Marseille,69
+Ligue_1,2014,Metz,30
+Ligue_1,2014,Monaco,71
+Ligue_1,2014,Montpellier,56
+Ligue_1,2014,Nantes,45
+Ligue_1,2014,Nice,48
+Ligue_1,2014,Paris Saint Germain,83
+Ligue_1,2014,Reims,44
+Ligue_1,2014,Rennes,50
+Ligue_1,2014,SC Bastia,47
+Ligue_1,2014,Saint-Etienne,69
+Ligue_1,2014,Toulouse,42
+Ligue_1,2015,Angers,50
+Ligue_1,2015,Bordeaux,50
+Ligue_1,2015,Caen,54
+Ligue_1,2015,GFC Ajaccio,37
+Ligue_1,2015,Guingamp,44
+Ligue_1,2015,Lille,60
+Ligue_1,2015,Lorient,46
+Ligue_1,2015,Lyon,65
+Ligue_1,2015,Marseille,48
+Ligue_1,2015,Monaco,65
+Ligue_1,2015,Montpellier,49
+Ligue_1,2015,Nantes,48
+Ligue_1,2015,Nice,63
+Ligue_1,2015,Paris Saint Germain,96
+Ligue_1,2015,Reims,39
+Ligue_1,2015,Rennes,52
+Ligue_1,2015,SC Bastia,50
+Ligue_1,2015,Saint-Etienne,58
+Ligue_1,2015,Toulouse,40
+Ligue_1,2015,Troyes,18
+Ligue_1,2016,Angers,46
+Ligue_1,2016,Bordeaux,59
+Ligue_1,2016,Caen,37
+Ligue_1,2016,Dijon,37
+Ligue_1,2016,Guingamp,50
+Ligue_1,2016,Lille,46
+Ligue_1,2016,Lorient,36
+Ligue_1,2016,Lyon,67
+Ligue_1,2016,Marseille,62
+Ligue_1,2016,Metz,43
+Ligue_1,2016,Monaco,95
+Ligue_1,2016,Montpellier,39
+Ligue_1,2016,Nancy,35
+Ligue_1,2016,Nantes,51
+Ligue_1,2016,Nice,78
+Ligue_1,2016,Paris Saint Germain,87
+Ligue_1,2016,Rennes,50
+Ligue_1,2016,SC Bastia,34
+Ligue_1,2016,Saint-Etienne,50
+Ligue_1,2016,Toulouse,44
+Ligue_1,2017,Amiens,45
+Ligue_1,2017,Angers,41
+Ligue_1,2017,Bordeaux,55
+Ligue_1,2017,Caen,38
+Ligue_1,2017,Dijon,48
+Ligue_1,2017,Guingamp,47
+Ligue_1,2017,Lille,38
+Ligue_1,2017,Lyon,78
+Ligue_1,2017,Marseille,77
+Ligue_1,2017,Metz,26
+Ligue_1,2017,Monaco,80
+Ligue_1,2017,Montpellier,51
+Ligue_1,2017,Nantes,52
+Ligue_1,2017,Nice,54
+Ligue_1,2017,Paris Saint Germain,93
+Ligue_1,2017,Rennes,58
+Ligue_1,2017,Saint-Etienne,55
+Ligue_1,2017,Strasbourg,38
+Ligue_1,2017,Toulouse,37
+Ligue_1,2017,Troyes,33
+Serie_A,2014,AC Milan,52
+Serie_A,2014,Atalanta,37
+Serie_A,2014,Cagliari,34
+Serie_A,2014,Cesena,24
+Serie_A,2014,Chievo,43
+Serie_A,2014,Empoli,42
+Serie_A,2014,Fiorentina,64
+Serie_A,2014,Genoa,59
+Serie_A,2014,Inter,55
+Serie_A,2014,Juventus,87
+Serie_A,2014,Lazio,69
+Serie_A,2014,Napoli,63
+Serie_A,2014,Palermo,49
+Serie_A,2014,Parma,26
+Serie_A,2014,Roma,70
+Serie_A,2014,Sampdoria,56
+Serie_A,2014,Sassuolo,49
+Serie_A,2014,Torino,54
+Serie_A,2014,Udinese,41
+Serie_A,2014,Verona,46
+Serie_A,2015,AC Milan,57
+Serie_A,2015,Atalanta,45
+Serie_A,2015,Bologna,42
+Serie_A,2015,Carpi,38
+Serie_A,2015,Chievo,50
+Serie_A,2015,Empoli,46
+Serie_A,2015,Fiorentina,64
+Serie_A,2015,Frosinone,31
+Serie_A,2015,Genoa,46
+Serie_A,2015,Inter,67
+Serie_A,2015,Juventus,91
+Serie_A,2015,Lazio,54
+Serie_A,2015,Napoli,82
+Serie_A,2015,Palermo,39
+Serie_A,2015,Roma,80
+Serie_A,2015,Sampdoria,40
+Serie_A,2015,Sassuolo,61
+Serie_A,2015,Torino,45
+Serie_A,2015,Udinese,39
+Serie_A,2015,Verona,28
+Serie_A,2016,AC Milan,63
+Serie_A,2016,Atalanta,72
+Serie_A,2016,Bologna,41
+Serie_A,2016,Cagliari,47
+Serie_A,2016,Chievo,43
+Serie_A,2016,Crotone,34
+Serie_A,2016,Empoli,32
+Serie_A,2016,Fiorentina,60
+Serie_A,2016,Genoa,36
+Serie_A,2016,Inter,62
+Serie_A,2016,Juventus,91
+Serie_A,2016,Lazio,70
+Serie_A,2016,Napoli,86
+Serie_A,2016,Palermo,26
+Serie_A,2016,Pescara,15
+Serie_A,2016,Roma,87
+Serie_A,2016,Sampdoria,48
+Serie_A,2016,Sassuolo,49
+Serie_A,2016,Torino,53
+Serie_A,2016,Udinese,45
+Serie_A,2017,AC Milan,64
+Serie_A,2017,Atalanta,60
+Serie_A,2017,Benevento,21
+Serie_A,2017,Bologna,39
+Serie_A,2017,Cagliari,39
+Serie_A,2017,Chievo,40
+Serie_A,2017,Crotone,35
+Serie_A,2017,Fiorentina,57
+Serie_A,2017,Genoa,41
+Serie_A,2017,Inter,72
+Serie_A,2017,Juventus,95
+Serie_A,2017,Lazio,72
+Serie_A,2017,Napoli,91
+Serie_A,2017,Roma,77
+Serie_A,2017,SPAL 2013,38
+Serie_A,2017,Sampdoria,54
+Serie_A,2017,Sassuolo,43
+Serie_A,2017,Torino,54
+Serie_A,2017,Udinese,40
+Serie_A,2017,Verona,25

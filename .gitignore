@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.venv/
+.pytest_cache/
+.DS_Store
+
+# Understat pulls — large and re-fetched on demand (data/raw is committed for reproducibility)
+data/cache/
+data/out/
