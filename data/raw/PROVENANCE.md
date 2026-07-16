@@ -33,6 +33,30 @@ sourced numbers and this table records the (small) gaps.
   Final/Semi weight; **intra-tournament rounds below the final are NOT inferred**
   (a semifinal group-labelled goal is weighted at the tournament base). This is a
   deliberate, conservative choice — we do not fabricate rounds we can't source.
+### `career_totals_messi.csv`, `career_totals_ronaldo.csv` (Tier 2 — complete totals)
+- **Goals + appearances (by club × competition-category):** parsed deterministically
+  from the **Wikipedia "Career statistics" club table** (`action=parse` API +
+  `pandas.read_html`), senior clubs only (youth teams — Barcelona B/C, Sporting CP B —
+  excluded). Categories are Wikipedia's own: League / National Cup / League Cup /
+  Continental / Other. Retrieved 2026-07-17.
+- **Country goals (by competition):** counted from the per-goal `intl_goals_*.csv`.
+- **Reconciled career totals (sourced):**
+  - **Messi — 919 goals** (794 senior club [Barcelona 672, PSG 32, Inter Miami 90] +
+    125 Argentina); **~419 assists** (354 club + 65 country).
+  - **Ronaldo — 976 goals** (830 senior club [Sporting 5, Man Utd 145, Real Madrid 450,
+    Juventus 101, Al-Nassr 129] + 146 Portugal); **306 assists** (264 club + 42 country).
+  - Both match the user's ballpark (Messi 919; Ronaldo "close to 975"); cross-checked
+    against messixronaldo.com (Messi 919 / Ronaldo 974, July 2026) and the Wikipedia
+    lead ("over 970" for Ronaldo).
+- **Assists (by team):** total career assists and the club/country split are authoritative
+  (Ronaldo 306 = 264 + 42; Messi ~419 = 354 + 65). Per-club figures: Barcelona 269,
+  Inter Miami 50, Argentina 65, Real Madrid 131, Portugal 42 are individually sourced;
+  the remaining per-club splits (PSG, Man Utd, Juventus, Al-Nassr, Sporting) are
+  reconciled to the authoritative club total. **Assists are recorded at the team level**
+  (placed on each team's league row) — they are **not** split per competition, so the
+  by-competition view shows goals only. Sources: messivsronaldo.app, cristiano1000goals.com,
+  Wikipedia, cross-checked.
+
 - **KNOWN LIMITATION — international penalties:** these Wikipedia tables do not
   reliably flag penalties, so `penalty=0` for all international rows. International
   decisiveness therefore treats international penalties as open play, which
