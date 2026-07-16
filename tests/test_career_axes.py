@@ -15,6 +15,22 @@ def test_career_decisiveness_separates_axes_and_sensitivity():
     assert abs(out["sensitivity"]["high"] - (3.0 + 1.5 * 3.0)) < 1e-9
 
 
+def test_combined_score_includes_assists_below_goals():
+    """Assists enter the combined score at 0.75x the average goal decisiveness in
+    the same scope, so a goal always outweighs an assist."""
+    club = pd.DataFrame({"weighted": [2.0, 1.0]})   # 2 goals, sum 3.0, avg 1.5
+    intl = pd.DataFrame({"weighted": [3.0]})         # 1 goal, sum 3.0, avg 3.0
+    out = career.career_decisiveness(club, intl, club_assists=4, country_assists=2,
+                                     assist_weight=0.75)
+    assert out["goals"] == 6.0                        # 3.0 club + 3.0 country
+    assert abs(out["club_assists"] - 4 * 1.5 * 0.75) < 1e-9      # 4.5
+    assert abs(out["country_assists"] - 2 * 3.0 * 0.75) < 1e-9   # 4.5
+    assert out["assists"] == 9.0
+    assert out["combined"] == 15.0
+    # an assist is worth strictly less than a goal in the same scope
+    assert (out["club_assists"] / 4) < (out["club_goals"] / 2)
+
+
 def test_load_intl_parses_player_first_score_and_weights(tmp_path):
     p = tmp_path / "i.csv"
     p.write_text(

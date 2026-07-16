@@ -118,17 +118,36 @@ def load_intl(path: str) -> pd.DataFrame:
     return df
 
 
-def career_decisiveness(club_df: pd.DataFrame, intl_df: pd.DataFrame) -> dict:
-    """Club and country on SEPARATE axes (different populations), plus an
-    assumption-dependent combined scalar with a sensitivity band that scales the
-    international weighting by 0.5 / 1.0 / 1.5."""
-    club = float(club_df["weighted"].sum())
-    country = float(intl_df["weighted"].sum())
-    return {"club": round(club, 1), "country": round(country, 1),
-            "combined": round(club + country, 1),
-            "sensitivity": {"low": round(club + 0.5 * country, 1),
-                            "mid": round(club + 1.0 * country, 1),
-                            "high": round(club + 1.5 * country, 1)}}
+def career_decisiveness(club_df: pd.DataFrame, intl_df: pd.DataFrame,
+                        club_assists: int = 0, country_assists: int = 0,
+                        assist_weight: float = decisive.ASSIST_WEIGHT) -> dict:
+    """Combined career decisiveness = goals + assists, with assists weighted BELOW
+    goals (a goal is the superior stat). Each assist is valued at ``assist_weight``
+    times the average decisiveness of a goal in the same scope (club vs country),
+    so an assist never outweighs a goal. Club and country are reported separately
+    (different populations) and summed into one combined score.
+
+    ``assist_weight`` defaults to 0.75 (the project's standard: an assist is worth
+    three-quarters of the goal it creates)."""
+    club_g = float(club_df["weighted"].sum())
+    country_g = float(intl_df["weighted"].sum())
+    club_avg = club_g / len(club_df) if len(club_df) else 0.0
+    country_avg = country_g / len(intl_df) if len(intl_df) else 0.0
+    club_a = club_assists * club_avg * assist_weight
+    country_a = country_assists * country_avg * assist_weight
+    goals = club_g + country_g
+    assists = club_a + country_a
+    return {
+        "club": round(club_g, 1), "country": round(country_g, 1),      # goal decisiveness (legacy keys)
+        "club_goals": round(club_g, 1), "country_goals": round(country_g, 1),
+        "club_assists": round(club_a, 1), "country_assists": round(country_a, 1),
+        "goals": round(goals, 1), "assists": round(assists, 1),
+        "assist_weight": assist_weight,
+        "combined": round(goals + assists, 1),
+        "sensitivity": {"low": round(club_g + 0.5 * country_g, 1),      # intl-goal-weight sensitivity
+                        "mid": round(club_g + 1.0 * country_g, 1),
+                        "high": round(club_g + 1.5 * country_g, 1)},
+    }
 
 
 def summarize(df: pd.DataFrame) -> pd.DataFrame:
@@ -175,15 +194,24 @@ def main():
         except FileNotFoundError:
             intl[name] = None
     if all(v is not None for v in intl.values()):
-        print("\nCLUB vs COUNTRY — separate axes (different populations), plus an")
-        print("assumption-dependent combined scalar (sensitivity = intl weight x0.5/x1/x1.5):\n")
+        from . import career_totals
+        assists = {}
         for name in dfs:
-            cd = career_decisiveness(dfs[name], intl[name])
-            print(f"  {name:<8} club {cd['club']:>6}  |  country {cd['country']:>6}  |  "
-                  f"combined {cd['combined']:>6}  "
-                  f"(low {cd['sensitivity']['low']} / high {cd['sensitivity']['high']})")
-        print("\n  NB: the combined number depends on how internationals are weighted; the")
-        print("  club and country axes above are the honest, population-separated view.")
+            try:
+                s = career_totals.career_summary(
+                    career_totals.load_totals(f"data/raw/career_totals_{name.lower()}.csv"))
+                assists[name] = (s["club_assists"], s["country_assists"])
+            except FileNotFoundError:
+                assists[name] = (0, 0)
+        print(f"\nCOMBINED CAREER DECISIVENESS — goals + assists "
+              f"(assist = {decisive.ASSIST_WEIGHT}x a goal; goals superior):\n")
+        print(f"  {'':<8}{'goals':>8}{'assists':>9}{'COMBINED':>10}")
+        for name in dfs:
+            ca, qa = assists[name]
+            cd = career_decisiveness(dfs[name], intl[name], club_assists=ca, country_assists=qa)
+            print(f"  {name:<8}{cd['goals']:>8}{cd['assists']:>9}{cd['combined']:>10}"
+                  f"    (club {cd['club_goals']}+{cd['club_assists']}A, "
+                  f"country {cd['country_goals']}+{cd['country_assists']}A)")
 
 
 if __name__ == "__main__":

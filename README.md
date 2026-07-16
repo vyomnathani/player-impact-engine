@@ -47,20 +47,26 @@ lists). Assists are recorded at the **team** level and are not split per competi
 This is the opinionated layer. It is deliberately separated from the neutral numbers above because it
 encodes explicit, tunable assumptions about how much different goals *mattered*.
 
-### Realised decisiveness — club and country on separate axes
+### Combined career decisiveness — goals + assists
 
-Club and country are structurally different populations (a World Cup is ~7 games every four years; a
-domestic league is 38 games a year), so the model **keeps them on separate axes** and only offers a
-combined scalar as an assumption-dependent convenience with a sensitivity band.
+The single weighted-impact score. Goals are valued per-goal (scoreline swing × competition/stage ×
+opponent × penalty discount); **assists are folded in at 0.75× the average goal in the same scope**, so
+a goal always outweighs an assist.
 
-![Decisiveness — club vs country](reports/decisiveness_axes.png)
+![Combined career decisiveness — goals + assists](reports/decisiveness_axes.png)
 
 | | Messi | Ronaldo |
 |---|--:|--:|
-| Club decisiveness (2002–2023, penalties discounted) | 338.1 | 343.0 |
-| Country decisiveness (tournament-weighted) | 59.9 | 76.7 |
-| Combined (mid) — *assumption-dependent* | 398.1 | 419.7 |
-| Combined sensitivity (intl weight ×0.5 … ×1.5) | 368 … 428 | 381 … 458 |
+| Goals decisiveness (club 2002–2023 + country) | 398.2 | **419.7** |
+| Assists decisiveness (0.75× weight) | **151.0** | 112.2 |
+| **COMBINED** | **549.2** | 531.9 |
+| — club goals + assists | 338.3 + 127.6 | 343.0 + 95.7 |
+| — country goals + assists | 59.9 + 23.4 | 76.7 + 16.5 |
+
+**Goals alone favour Ronaldo (419.7 > 398.2); once assists are added — even weighted below goals — it
+flips to Messi (549.2 > 531.9),** because Messi's assist edge (419 vs 306) is large. The flip holds at
+any assist weight ≥ ~0.5. Club decisiveness is near-level (Messi 338.3 vs Ronaldo 343.0); the club
+weighting is 2002–2023 with penalties discounted, and internationals are tournament-weighted.
 
 ### Trophy counterfactuals — remove the player, re-run the competition
 

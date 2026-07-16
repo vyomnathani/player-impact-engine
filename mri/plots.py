@@ -154,29 +154,40 @@ def plot_decisiveness(outdir="reports"):
         intl = {n: career.load_intl(f"data/raw/intl_goals_{n.lower()}.csv") for n in dfs}
     except FileNotFoundError:
         return None
-    cd = {n: career.career_decisiveness(dfs[n], intl[n]) for n in dfs}
+    cd = {}
+    for n in dfs:
+        try:
+            s = career_totals.career_summary(career_totals.load_totals(
+                f"data/raw/career_totals_{n.lower()}.csv"))
+            ca, qa = s["club_assists"], s["country_assists"]
+        except FileNotFoundError:
+            ca, qa = 0, 0
+        cd[n] = career.career_decisiveness(dfs[n], intl[n], club_assists=ca, country_assists=qa)
     names = ["Messi", "Ronaldo"]
-    club = [cd[n]["club"] for n in names]
-    country = [cd[n]["country"] for n in names]
-    x = range(len(names))
-    w = 0.38
-    fig, ax = plt.subplots(figsize=(7.5, 4.8))
-    b1 = ax.bar([i - w / 2 for i in x], club, w, color=[COLOR[n] for n in names], zorder=3)
-    b2 = ax.bar([i + w / 2 for i in x], country, w, color=[COLOR[n] for n in names],
-                alpha=0.45, edgecolor=SURFACE, linewidth=1.5, zorder=3)
-    _label_bars(ax, b1, dy=3)
-    _label_bars(ax, b2, dy=3)
-    ax.set_xticks(list(x)); ax.set_xticklabels(names)
-    _style(ax, "Realised decisiveness — club vs country (separate axes)", "weighted decisiveness")
+    goals = [cd[n]["goals"] for n in names]
+    assists = [cd[n]["assists"] for n in names]
+    fig, ax = plt.subplots(figsize=(7.5, 5))
+    # stacked: goals (solid) + assists (lighter) = combined score, 2px surface gap
+    ax.bar(names, goals, 0.5, color=[COLOR[n] for n in names],
+           edgecolor=SURFACE, linewidth=2, zorder=3)
+    ax.bar(names, assists, 0.5, bottom=goals, color=[COLOR[n] for n in names],
+           alpha=0.45, edgecolor=SURFACE, linewidth=2, zorder=3)
+    for n, g, a in zip(names, goals, assists):
+        ax.text(n, g / 2, f"{g:g}\ngoals", ha="center", va="center", color="white",
+                fontsize=9.5, fontweight="bold")
+        ax.text(n, g + a / 2, f"{a:g}\nassists", ha="center", va="center", color=INK,
+                fontsize=9.5, fontweight="bold")
+        ax.text(n, g + a + 6, f"{g + a:g}", ha="center", va="bottom", color=INK,
+                fontsize=13, fontweight="bold")
+    _style(ax, "Combined career decisiveness — goals + assists (assist = 0.75× a goal)",
+           "weighted decisiveness")
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(facecolor=MUTED, label="Club (2002–2023, penalties discounted)"),
-                       Patch(facecolor=MUTED, alpha=0.45, label="Country (tournament-weighted)")],
-              frameon=False, loc="upper left", fontsize=8.5, labelcolor=INK2)
-    ax.margins(y=0.18)
-    cap = ("Club and country are different populations; a single combined score is "
-           "assumption-dependent.\nCombined (mid): "
-           + "   ".join(f"{n} {cd[n]['combined']}" for n in names))
-    fig.text(0.5, -0.02, cap, ha="center", va="top", color=MUTED, fontsize=8.5)
+    ax.legend(handles=[Patch(facecolor=MUTED, label="Goals"),
+                       Patch(facecolor=MUTED, alpha=0.45, label="Assists (0.75× weight)")],
+              frameon=False, loc="upper center", fontsize=9, labelcolor=INK2)
+    ax.margins(y=0.16)
+    fig.text(0.5, -0.02, "Goals-only the order is Ronaldo 419.7 > Messi 398.2; adding assists "
+             "(below goals) flips it to Messi.", ha="center", va="top", color=MUTED, fontsize=8.5)
     return _save(fig, outdir, "decisiveness_axes")
 
 
