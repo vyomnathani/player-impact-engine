@@ -21,10 +21,12 @@ import sys
 
 import pandas as pd
 
-from . import laliga, decisive, cl_results, ingest
+from . import laliga, decisive, cl_results, ingest, career_totals
 
 GOAL_LOGS = {"lionel messi": "data/raw/messi_goals.csv",
              "cristiano ronaldo": "data/raw/ronaldo_goals.csv"}
+CAREER_TOTALS = {"lionel messi": "data/raw/career_totals_messi.csv",
+                 "cristiano ronaldo": "data/raw/career_totals_ronaldo.csv"}
 _SEASON_OF = {"2014": "14/15", "2015": "15/16", "2016": "16/17", "2017": "17/18"}
 _SEASONS = ["14/15", "15/16", "16/17", "17/18"]
 
@@ -95,6 +97,23 @@ def main(argv=None):
     except LookupError as e:
         print(f"Player not found: {e}")
         return
+
+    # Complete career totals (Tier 2) — the neutral, sourced headline, for players we have.
+    tot_paths = [CAREER_TOTALS.get(r["name"].lower()) for r in reps]
+    if all(tot_paths):
+        print("=" * 70)
+        print(f"CAREER TOTALS — all competitions, club + country, sourced (to July 2026)")
+        print("=" * 70)
+        sums = [career_totals.career_summary(career_totals.load_totals(p)) for p in tot_paths]
+        print(f"{'':<22}{reps[0]['name']:<24}{reps[1]['name']}")
+        for label, key in (("goals", "goals"), ("assists", "assists"), ("goals + assists", "ga")):
+            print(f"{label:<22}{sums[0][key]:<24}{sums[1][key]}")
+        for label, ck, qk in (("  club/country G", "club_goals", "country_goals"),
+                              ("  club/country A", "club_assists", "country_assists")):
+            c0, q0 = sums[0][ck], sums[0][qk]
+            c1, q1 = sums[1][ck], sums[1][qk]
+            print(f"{label:<22}{f'{c0} / {q0}':<24}{f'{c1} / {q1}'}")
+        print()
 
     print("=" * 70)
     print(f"LA LIGA 2014/15-2017/18 (realised, no xG)   {reps[0]['name']}  vs  {reps[1]['name']}")
