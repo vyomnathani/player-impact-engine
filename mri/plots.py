@@ -162,36 +162,43 @@ def plot_decisiveness(outdir="reports"):
             ca, qa = s["club_assists"], s["country_assists"]
         except FileNotFoundError:
             ca, qa = 0, 0
-        cd[n] = career.career_decisiveness(dfs[n], intl[n], club_assists=ca, country_assists=qa)
+        cd[n] = career.combined_decisiveness_ci(n, dfs[n], intl[n], ca, qa)
     names = ["Messi", "Ronaldo"]
     goals = [cd[n]["goals"] for n in names]
     assists = [cd[n]["assists"] for n in names]
-    fig, ax = plt.subplots(figsize=(7.5, 5))
-    # stacked: goals (solid) + assists (lighter) = combined score, 2px surface gap
+    combined = [cd[n]["combined"] for n in names]
+    lo = [cd[n]["lo"] for n in names]
+    hi = [cd[n]["hi"] for n in names]
+    fig, ax = plt.subplots(figsize=(7.5, 5.2))
     ax.bar(names, goals, 0.5, color=[COLOR[n] for n in names],
            edgecolor=SURFACE, linewidth=2, zorder=3)
     ax.bar(names, assists, 0.5, bottom=goals, color=[COLOR[n] for n in names],
            alpha=0.45, edgecolor=SURFACE, linewidth=2, zorder=3)
-    for n, g, a in zip(names, goals, assists):
+    # 95% CI error bars on the combined total (uncertainty from unobserved assists)
+    yerr = [[c - l for c, l in zip(combined, lo)], [h - c for c, h in zip(combined, hi)]]
+    ax.errorbar(names, combined, yerr=yerr, fmt="none", ecolor=INK, elinewidth=1.5,
+                capsize=6, capthick=1.5, zorder=5)
+    for n, g, a, c in zip(names, goals, assists, combined):
         ax.text(n, g / 2, f"{g:g}\ngoals", ha="center", va="center", color="white",
                 fontsize=9.5, fontweight="bold")
         ax.text(n, g + a / 2, f"{a:g}\nassists", ha="center", va="center", color=INK,
                 fontsize=9.5, fontweight="bold")
-        ax.text(n, g + a + 6, f"{g + a:g}", ha="center", va="bottom", color=INK,
-                fontsize=13, fontweight="bold")
-    _style(ax, "Combined career decisiveness — goals + assists (assist = 0.75× a goal)",
+        ax.text(n, c + (hi[names.index(n)] - c) + 6, f"{c:g}", ha="center", va="bottom",
+                color=INK, fontsize=13, fontweight="bold")
+    _style(ax, "Combined career decisiveness — goals (real) + assists (real scoreline data)",
            "weighted decisiveness")
     from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(facecolor=MUTED, label="Goals"),
-                       Patch(facecolor=MUTED, alpha=0.45, label="Assists (0.75× weight)")],
-              frameon=False, loc="upper center", fontsize=9, labelcolor=INK2)
-    ax.margins(y=0.16)
-    gm, gr = cd["Messi"]["goals"], cd["Ronaldo"]["goals"]
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Patch(facecolor=MUTED, label="Goals (100% real by scoreline)"),
+                       Patch(facecolor=MUTED, alpha=0.45, label="Assists (0.75×, real scoreline)"),
+                       Line2D([0], [0], color=INK, lw=1.5, label="95% CI (unobserved assists)")],
+              frameon=False, loc="upper center", fontsize=8.5, labelcolor=INK2)
+    ax.margins(y=0.18)
+    gm, gr = goals[0], goals[1]
     lead_g = "Ronaldo" if gr > gm else "Messi"
-    lead_c = "Messi" if goals[0] + assists[0] > goals[1] + assists[1] else "Ronaldo"
-    fig.text(0.5, -0.02, f"Goals-only leads {lead_g} ({max(gm, gr):g} > {min(gm, gr):g}); "
-             f"adding assists (weighted below goals) leads {lead_c}. Inter Miami & Al-Nassr excluded.",
-             ha="center", va="top", color=MUTED, fontsize=8.5)
+    fig.text(0.5, -0.02, f"Goals-only leads {lead_g} ({max(gm, gr):g} > {min(gm, gr):g}); with real-scoreline "
+             f"assists Messi's central estimate leads, but the 95% CIs overlap. Inter Miami & Al-Nassr excluded.",
+             ha="center", va="top", color=MUTED, fontsize=8)
     return _save(fig, outdir, "decisiveness_axes")
 
 

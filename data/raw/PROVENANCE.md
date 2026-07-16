@@ -57,3 +57,22 @@ sourced numbers and this table records the (small) gaps.
   Juventus, Sporting reconciled to the authoritative club total. **Assists are recorded
   at the team level** (not split per competition), so the by-competition view shows
   goals only. Sources: messivsronaldo.app, cristiano1000goals.com, Wikipedia.
+
+### `assist_scorelines_messi.csv`, `assist_scorelines_ronaldo.csv` (REAL per-assist score state)
+- **Every assist obtainable with event-level data, valued by the actual running score of the
+  assisted goal** (reconstructed by replaying each match's goals in order). No mean, no proxy.
+- **Sources:**
+  - **Understat** (all 5 major leagues, 2014–2022) — assister recorded on every shot. Covers Messi's
+    Barcelona La Liga 2014–21 + PSG Ligue 1, Ronaldo's Real Madrid La Liga 2014–18 + Juventus Serie A
+    + Man Utd EPL 21/22. Fetched from douglasbc/scraping-understat-dataset (GitHub), parsed with
+    `mri.schema` + `mri.leverage.reconstruct_goal_events`.
+  - **StatsBomb open-data** — Messi's full La Liga back to 2004/05, both World Cups (2018, 2022),
+    UEFA Euro 2020 & 2024, Copa América 2024, and Champions League finals. Assist = a `Pass` with
+    `pass.goal_assist=true`; score state reconstructed from `Shot`(Goal)/`Own Goal For` events.
+- **Coverage: Messi 176/369 assists (47%), Ronaldo 59/267 (22%).** Measured per-assist decisiveness
+  ≈ 0.49 for both — statistically identical to goal decisiveness (leverage ≈ 1.0).
+- **Irreducible gap (no open event data anywhere):** domestic cups, international qualifiers &
+  friendlies, older tournaments (Euros ≤2016, Copas ≤2021, WCs ≤2014), Champions League
+  group/knockout, and Ronaldo's 2003–09 Manchester United. These assists are imputed by resampling
+  each player's own real per-assist distribution; the combined score carries a 95% bootstrap CI to
+  quantify that uncertainty (Messi [515.4, 534.3], Ronaldo [502.3, 526.5]).

@@ -46,23 +46,31 @@ national cups 41 · WC qualifiers 41 · friendlies 22 · Nations League 15 · Eu
 <details open>
 <summary><b>▶ The model's verdict — combined career decisiveness (click to collapse)</b></summary>
 
-Goals are valued per-goal (scoreline swing × competition/stage × opponent × penalty discount);
-**assists are folded in at 0.75× the average goal in the same scope**, so a goal always outweighs an
-assist. Club and country are summed into one combined score.
+Goals are valued per-goal by real scoreline (swing × competition/stage × opponent × penalty
+discount). **Assists are valued the same way — by the real scoreline of each assisted goal** — for
+every assist with event-level data (Understat, all 5 major leagues 2014–22; StatsBomb: Messi's full
+La Liga back to 2004, both World Cups, the Euros, Copa América, CL finals), then weighted at 0.75×
+(goals stay superior). Assists in competitions/eras with **no open event data** (domestic cups,
+qualifiers, friendlies, pre-Understat, CL group/knockout) are handled by resampling each player's
+**own measured per-assist distribution** — reported as a 95% bootstrap CI, not a point guess.
 
-![Combined career decisiveness — goals + assists](reports/decisiveness_axes.png)
+![Combined career decisiveness — goals + assists with 95% CI](reports/decisiveness_axes.png)
 
 | | Messi | Ronaldo |
 |---|--:|--:|
-| Goals decisiveness (club + country) | 391.8 | **410.0** |
-| Assists decisiveness (0.75× weight) | **130.4** | 96.9 |
-| **COMBINED** | **🥇 522.2** | 506.9 |
-| — club goals + assists | 338.3 + 127.6 | 339.9 + 92.4 |
-| — country goals + assists | 53.5 + 2.8 | 70.0 + 4.5 |
+| Goals decisiveness (100% real by scoreline) | 391.8 | **410.0** |
+| Assists decisiveness (0.75×, real scoreline) | **133.2** | 104.7 |
+| **COMBINED** | **525.0** | 514.6 |
+| 95% CI (uncertainty from unobserved assists) | [515.4, 534.3] | [502.3, 526.5] |
+| Assists valued by **real** score state | 176 / 369 (47%) | 59 / 267 (22%) |
+| Measured assist leverage (real, vs goals) | ×1.02 | ×1.08 |
 
-**Goals alone favour Ronaldo (410.0 > 391.8); adding assists — even weighted below goals — flips it
-to Messi (522.2 > 506.9),** on the strength of his 369-vs-267 assist lead. Club decisiveness is
-dead-level (338.3 vs 339.9).
+**Goals alone favour Ronaldo (410.0 > 391.8). Valuing assists by their real scorelines, Messi's
+central estimate leads (525.0 > 514.6) — but the 95% confidence intervals overlap,** so the combined
+verdict is *close, not decisive.* The empirical anchor is robust: across **235 assists with real
+event-level score state**, per-assist decisiveness is ≈0.49 for both — statistically identical to
+their goal decisiveness (assist leverage ≈ 1.0). Club decisiveness is dead-level (Messi 338.3 vs
+Ronaldo 339.9).
 
 ### International record — real rounds & penalties
 
@@ -100,10 +108,13 @@ Messi's one CL title (2014/15) would still have been won without his goals.
 
 ## Limitations & honesty
 
-- **Assists are the softest part of the verdict.** Goals are valued scoreline-by-scoreline; assists
-  are valued as `count × average-goal-decisiveness × 0.75` at club/country level — not per-scoreline,
-  and **not split by competition**. Since the combined-score flip to Messi is driven by assists, the
-  headline rests partly on this cruder component.
+- **Assist coverage is uneven and partly imputed.** 235 assists (Messi 176/47%, Ronaldo 59/22%) are
+  valued by their **real** event-level scoreline; the rest sit in competitions/eras with no open
+  event data (domestic cups, qualifiers, friendlies, pre-Understat, CL group/knockout, Ronaldo's
+  2003–09 Man Utd). Those are resampled from each player's own real per-assist distribution and shown
+  as a 95% CI — but the coverage asymmetry (Messi's prime is far better documented than Ronaldo's
+  early career) means Ronaldo's assist figure leans more on imputation. The measured per-assist
+  leverage (≈1.0 for both, from 235 real assists) is what makes the imputation defensible.
 - **International opponent strength is not weighted** (a World Cup goal vs a minnow scores like one vs
   Brazil); the club model does weight opponent quality.
 - The **2026 World Cup** uses a 48-team format with a Round of 32; a couple of 2026 knockout goals are

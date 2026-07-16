@@ -9,3 +9,4 @@ __pycache__/
 # Understat pulls — large and re-fetched on demand (data/raw is committed for reproducibility)
 data/cache/
 data/out/
+data/raw/understat_leagues/

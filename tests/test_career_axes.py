@@ -31,6 +31,19 @@ def test_combined_score_includes_assists_below_goals():
     assert (out["club_assists"] / 4) < (out["club_goals"] / 2)
 
 
+def test_assist_leverage_scales_assist_value():
+    """The measured assist-leverage ratio scales the assist contribution (grounding
+    assists in real scorelines): halving leverage halves the assist points."""
+    club = pd.DataFrame({"weighted": [2.0, 1.0]})
+    intl = pd.DataFrame({"weighted": [3.0]})
+    base = career.career_decisiveness(club, intl, club_assists=4, country_assists=2,
+                                      assist_weight=0.75, assist_leverage=1.0)
+    half = career.career_decisiveness(club, intl, club_assists=4, country_assists=2,
+                                      assist_weight=0.75, assist_leverage=0.5)
+    assert abs(half["assists"] - 0.5 * base["assists"]) < 1e-9
+    assert half["goals"] == base["goals"]        # goals unaffected
+
+
 def test_load_intl_parses_player_first_score_and_weights(tmp_path):
     p = tmp_path / "i.csv"
     p.write_text(

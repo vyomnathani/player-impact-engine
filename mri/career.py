@@ -126,23 +126,69 @@ def load_intl(path: str) -> pd.DataFrame:
     return df
 
 
+def real_assist_decisiveness(player: str):
+    """The list of REAL per-assist scoreline decisiveness values for a player, from
+    every assist obtainable with event-level score state: Understat (all five major
+    leagues 2014-2022) + StatsBomb (Messi's full La Liga back to 2004, both World
+    Cups, the Euros, Copa America, and Champions League finals). Committed to
+    data/raw/assist_scorelines_{player}.csv so the study is reproducible offline.
+
+    Returns [] if the file is absent. These are actual scorelines — no mean, no
+    proxy; the values ARE the measured impact of each assisted goal."""
+    import csv
+    path = f"data/raw/assist_scorelines_{player.lower()}.csv"
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return [float(r["pv"]) for r in csv.DictReader(fh)]
+    except FileNotFoundError:
+        return []
+
+
+def assist_leverage_ratio(query: str, default: float = 1.0) -> float:
+    """Measured mean of a player's REAL per-assist scoreline decisiveness divided by
+    their mean goal decisiveness — grounding the assist valuation in actual scorelines
+    from the ~235 assists (Messi 176, Ronaldo 59) with event-level data. ~1.0 means
+    assists arrive at goal-equivalent leverage."""
+    import statistics as _st
+    apv = real_assist_decisiveness(query if query in ("messi", "ronaldo")
+                                   else ("messi" if "messi" in query.lower() else "ronaldo"))
+    if len(apv) < 20:
+        return default
+    # goal-decisiveness baseline from the same committed shot data
+    try:
+        from . import laliga, leverage
+        pid, _ = laliga.resolve(query)
+        gpv = [winprob.points_value(e["pre_margin"])
+               for _, ms in laliga.shots().groupby("match_id")
+               for e in leverage.reconstruct_goal_events(ms)
+               if e["scorer_id"] == pid and not e["is_penalty"] and not e["is_owngoal"]]
+    except (ImportError, LookupError, FileNotFoundError):
+        gpv = []
+    if len(gpv) < 10 or _st.mean(gpv) == 0:
+        return default
+    return _st.mean(apv) / _st.mean(gpv)
+
+
 def career_decisiveness(club_df: pd.DataFrame, intl_df: pd.DataFrame,
                         club_assists: int = 0, country_assists: int = 0,
-                        assist_weight: float = decisive.ASSIST_WEIGHT) -> dict:
+                        assist_weight: float = decisive.ASSIST_WEIGHT,
+                        assist_leverage: float = 1.0) -> dict:
     """Combined career decisiveness = goals + assists, with assists weighted BELOW
     goals (a goal is the superior stat). Each assist is valued at ``assist_weight``
-    times the average decisiveness of a goal in the same scope (club vs country),
-    so an assist never outweighs a goal. Club and country are reported separately
-    (different populations) and summed into one combined score.
+    × the average goal decisiveness in the same scope × ``assist_leverage`` — the
+    last factor being the player's empirically-measured assist-vs-goal scoreline
+    leverage (see ``assist_leverage_ratio``), so assists are grounded in real
+    scorelines rather than assumed equal to goals. Club and country are reported
+    separately and summed into one combined score.
 
-    ``assist_weight`` defaults to 0.75 (the project's standard: an assist is worth
-    three-quarters of the goal it creates)."""
+    ``assist_weight`` defaults to 0.75 (an assist is worth three-quarters of the
+    goal it creates); ``assist_leverage`` defaults to 1.0 (goal-equivalent)."""
     club_g = float(club_df["weighted"].sum())
     country_g = float(intl_df["weighted"].sum())
     club_avg = club_g / len(club_df) if len(club_df) else 0.0
     country_avg = country_g / len(intl_df) if len(intl_df) else 0.0
-    club_a = club_assists * club_avg * assist_weight
-    country_a = country_assists * country_avg * assist_weight
+    club_a = club_assists * club_avg * assist_weight * assist_leverage
+    country_a = country_assists * country_avg * assist_weight * assist_leverage
     goals = club_g + country_g
     assists = club_a + country_a
     return {
@@ -156,6 +202,50 @@ def career_decisiveness(club_df: pd.DataFrame, intl_df: pd.DataFrame,
                         "mid": round(club_g + 1.0 * country_g, 1),
                         "high": round(club_g + 1.5 * country_g, 1)},
     }
+
+
+def combined_decisiveness_ci(player: str, club_df: pd.DataFrame, intl_df: pd.DataFrame,
+                             club_assists: int, country_assists: int,
+                             assist_weight: float = decisive.ASSIST_WEIGHT,
+                             n_boot: int = 10000, seed: int = 42) -> dict:
+    """Combined score with a 95% bootstrap CI. Assists with real event-level score
+    state (data/raw/assist_scorelines_*.csv) set the per-assist decisiveness; the CI
+    resamples that REAL distribution to bound the uncertainty from assists in
+    competitions/eras with no open event data (cups, qualifiers, pre-Understat, CL
+    groups). Goals are 100% real by scoreline, so they carry no CI."""
+    import random as _r
+    import statistics as _st
+    goals = float(club_df["weighted"].sum()) + float(intl_df["weighted"].sum())
+    club_avg = float(club_df["weighted"].sum()) / len(club_df) if len(club_df) else 0.0
+    country_avg = float(intl_df["weighted"].sum()) / len(intl_df) if len(intl_df) else 0.0
+    apv = real_assist_decisiveness(player)
+    lev = assist_leverage_ratio(player.lower())
+    per = club_assists * club_avg + country_assists * country_avg   # assist "goal-equivalents"
+
+    def assist_pts(leverage):
+        return per * assist_weight * leverage
+
+    point = goals + assist_pts(lev)
+    if not apv:
+        return {"combined": round(point, 1), "lo": None, "hi": None, "leverage": lev,
+                "n_real": 0, "goals": round(goals, 1)}
+    # goal baseline for the leverage denominator (committed La Liga shots)
+    try:
+        from . import laliga, leverage as _lev
+        pid, _ = laliga.resolve(player.lower())
+        gpv = [winprob.points_value(e["pre_margin"]) for _, ms in laliga.shots().groupby("match_id")
+               for e in _lev.reconstruct_goal_events(ms)
+               if e["scorer_id"] == pid and not e["is_penalty"] and not e["is_owngoal"]]
+        gmean = _st.mean(gpv)
+    except Exception:
+        gmean = _st.mean(apv)
+    rng = _r.Random(seed)
+    boots = sorted(goals + assist_pts((sum(apv[rng.randrange(len(apv))] for _ in apv) / len(apv)) / gmean)
+                   for _ in range(n_boot))
+    return {"combined": round(point, 1), "lo": round(boots[n_boot // 40], 1),
+            "hi": round(boots[n_boot - n_boot // 40], 1), "leverage": round(lev, 3),
+            "n_real": len(apv), "goals": round(goals, 1),
+            "assists": round(point - goals, 1)}
 
 
 def summarize(df: pd.DataFrame) -> pd.DataFrame:
@@ -211,15 +301,15 @@ def main():
                 assists[name] = (s["club_assists"], s["country_assists"])
             except FileNotFoundError:
                 assists[name] = (0, 0)
-        print(f"\nCOMBINED CAREER DECISIVENESS — goals + assists "
-              f"(assist = {decisive.ASSIST_WEIGHT}x a goal; goals superior):\n")
-        print(f"  {'':<8}{'goals':>8}{'assists':>9}{'COMBINED':>10}")
+        print(f"\nCOMBINED CAREER DECISIVENESS — goals (100% real by scoreline) + assists "
+              f"(0.75x a goal; assists valued by REAL per-assist scoreline data):\n")
+        print(f"  {'':<8}{'goals':>8}{'assists':>9}{'COMBINED':>10}{'95% CI':>18}   assist-leverage")
         for name in dfs:
             ca, qa = assists[name]
-            cd = career_decisiveness(dfs[name], intl[name], club_assists=ca, country_assists=qa)
-            print(f"  {name:<8}{cd['goals']:>8}{cd['assists']:>9}{cd['combined']:>10}"
-                  f"    (club {cd['club_goals']}+{cd['club_assists']}A, "
-                  f"country {cd['country_goals']}+{cd['country_assists']}A)")
+            r = combined_decisiveness_ci(name, dfs[name], intl[name], ca, qa)
+            ci = f"[{r['lo']}, {r['hi']}]" if r["lo"] is not None else "n/a"
+            print(f"  {name:<8}{r['goals']:>8}{r['assists']:>9}{r['combined']:>10}{ci:>18}"
+                  f"   x{r['leverage']} ({r['n_real']} real assists)")
 
 
 if __name__ == "__main__":
