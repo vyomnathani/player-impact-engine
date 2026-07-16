@@ -85,8 +85,43 @@ def load(path: str) -> pd.DataFrame:
     df["dec_adj"] = [winprob.points_value(m, lambda_for=a / 2, lambda_against=a / 2)   # league-scaled
                      for m, a in zip(df["pre_margin"], df["avg"])]
     df["cw"] = [comp_weight(c, m) for c, m in zip(df["competition"], df["Matchday"])]
-    df["weighted"] = df["dec_adj"] * df["cw"]
+    types = df["Type"] if "Type" in df.columns else pd.Series([""] * len(df), index=df.index)
+    df["type_mult"] = [decisive.goal_type_multiplier(t) for t in types]   # penalty discount
+    df["weighted"] = df["dec_adj"] * df["cw"] * df["type_mult"]
     return df
+
+
+def load_intl(path: str) -> pd.DataFrame:
+    """Per-international-goal log. `At_score` is the running score AFTER the goal,
+    player's national team first (as Wikipedia's player-centric goal lists record
+    it), so the pre-goal margin is player_score - 1 - opponent_score. Weighted by
+    the international competition x stage table and the goal-type (penalty) discount.
+    """
+    df = pd.read_csv(path)
+    parsed = [decisive._parse_score(s) for s in df["At_score"]]     # (player, opponent)
+    keep = [p is not None for p in parsed]
+    df = df[keep].copy()
+    parsed = [p for p in parsed if p is not None]
+    df["pre_margin"] = [ps - 1 - os for ps, os in parsed]           # his goal added 1 to his team
+    df["dec_adj"] = df["pre_margin"].map(winprob.points_value)
+    df["cw"] = [decisive.intl_comp_stage_weight(c, s)
+                for c, s in zip(df["Competition"], df["Stage"])]
+    df["type_mult"] = [decisive.goal_type_multiplier(t) for t in df["Type"]]
+    df["weighted"] = df["dec_adj"] * df["cw"] * df["type_mult"]
+    return df
+
+
+def career_decisiveness(club_df: pd.DataFrame, intl_df: pd.DataFrame) -> dict:
+    """Club and country on SEPARATE axes (different populations), plus an
+    assumption-dependent combined scalar with a sensitivity band that scales the
+    international weighting by 0.5 / 1.0 / 1.5."""
+    club = float(club_df["weighted"].sum())
+    country = float(intl_df["weighted"].sum())
+    return {"club": round(club, 1), "country": round(country, 1),
+            "combined": round(club + country, 1),
+            "sensitivity": {"low": round(club + 0.5 * country, 1),
+                            "mid": round(club + 1.0 * country, 1),
+                            "high": round(club + 1.5 * country, 1)}}
 
 
 def summarize(df: pd.DataFrame) -> pd.DataFrame:
@@ -121,8 +156,27 @@ def main():
               + ", ".join(f"{c} {r['g/g']}g/g({r['delta']:+.1f})" for c, r in movers.iterrows()))
 
     m, r = dfs["Messi"]["weighted"].sum(), dfs["Ronaldo"]["weighted"].sum()
-    print(f"\nCAREER weighted decisiveness (all comps, league-scoring adjusted): "
-          f"Messi {m:.1f}  vs  Ronaldo {r:.1f}")
+    print(f"\nCLUB career weighted decisiveness (all club comps, league-scoring "
+          f"adjusted, penalties discounted): Messi {m:.1f}  vs  Ronaldo {r:.1f}")
+
+    intl_paths = {"Messi": "data/raw/intl_goals_messi.csv",
+                  "Ronaldo": "data/raw/intl_goals_ronaldo.csv"}
+    intl = {}
+    for name, p in intl_paths.items():
+        try:
+            intl[name] = load_intl(p)
+        except FileNotFoundError:
+            intl[name] = None
+    if all(v is not None for v in intl.values()):
+        print("\nCLUB vs COUNTRY — separate axes (different populations), plus an")
+        print("assumption-dependent combined scalar (sensitivity = intl weight x0.5/x1/x1.5):\n")
+        for name in dfs:
+            cd = career_decisiveness(dfs[name], intl[name])
+            print(f"  {name:<8} club {cd['club']:>6}  |  country {cd['country']:>6}  |  "
+                  f"combined {cd['combined']:>6}  "
+                  f"(low {cd['sensitivity']['low']} / high {cd['sensitivity']['high']})")
+        print("\n  NB: the combined number depends on how internationals are weighted; the")
+        print("  club and country axes above are the honest, population-separated view.")
 
 
 if __name__ == "__main__":
