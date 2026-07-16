@@ -47,6 +47,46 @@ COMP_STAGE_WEIGHT = {
 def comp_stage_weight(competition: str, canon_stage: str) -> float:
     t = COMP_STAGE_WEIGHT.get(competition, {"_default": 1.0})
     return t.get(canon_stage, t["_default"])
+
+
+# International competition x stage weights, on the SAME scale as the club table
+# (domestic league = 1.0, Champions League final = 3.2). These encode explicit,
+# tunable user directives, defensible from first principles:
+#   * World Cup > Champions League final: the World Cup is every 4 years (~7 games
+#     to win) vs the CL every year (~13 games) -- a rarity premium.
+#   * Euro > Copa America at every stage (an explicit stance on tournament depth).
+#   * ladder descends by round; qualifiers ~ a league goal; friendlies low-stakes.
+INTL_COMP_STAGE_WEIGHT = {
+    "World Cup": {"Final": 5.0, "Semi-Finals": 4.0, "Quarter-Finals": 3.2,
+                  "Round of 16": 2.4, "Group Stage": 1.6, "_default": 1.6},
+    "European Championship": {"Final": 4.2, "Semi-Finals": 3.4, "Quarter-Finals": 2.7,
+                              "Round of 16": 2.0, "Group Stage": 1.3, "_default": 1.3},
+    "Copa America": {"Final": 3.0, "Semi-Finals": 2.4, "Quarter-Finals": 1.9,
+                     "Group Stage": 1.1, "_default": 1.1},
+    "UEFA Nations League": {"Final": 2.0, "Semi-Finals": 1.6, "Group Stage": 1.0, "_default": 1.0},
+    "WC Qualifier": {"_default": 1.0},
+    "Euro Qualifier": {"_default": 0.8},
+    "Friendly": {"_default": 0.3},
+}
+
+
+def intl_comp_stage_weight(competition: str, stage: str) -> float:
+    t = INTL_COMP_STAGE_WEIGHT.get(competition, {"_default": 1.0})
+    return t.get(_canon_stage(stage), t["_default"])
+
+
+PENALTY_P_CONV = 0.78   # baseline conversion; a scored penalty is credited (1 - p_conv) of the swing
+
+
+def is_penalty(goal_type) -> bool:
+    return "penalt" in str(goal_type).strip().lower()
+
+
+def goal_type_multiplier(goal_type, p_conv: float = PENALTY_P_CONV) -> float:
+    """Open play / header / free kick = 1.0; a penalty is credited only at its edge
+    over an average taker (so an open-play goal counts far more than a penalty, even
+    on the biggest stage)."""
+    return (1.0 - p_conv) if is_penalty(goal_type) else 1.0
 # the public logs use inconsistent stage labels ("last 16", lowercase "final", ...)
 STAGE_ALIAS = {
     "last 16": "Round of 16", "round of 16": "Round of 16", "last16": "Round of 16",
@@ -178,7 +218,9 @@ def normalize_goals(df: pd.DataFrame, positions: dict | None = None) -> pd.DataF
                           for c, m in zip(df["competition"], df["Matchday"])]
     df["opp_w"] = [opponent_weight(c, o, s, positions)
                    for c, o, s in zip(df["competition"], df["Opponent"], df["Season"])]
-    df["weighted"] = df["decisiveness"] * df["comp_stage_w"] * df["opp_w"]
+    types = df["Type"] if "Type" in df.columns else pd.Series([""] * len(df), index=df.index)
+    df["type_mult"] = [goal_type_multiplier(t) for t in types]
+    df["weighted"] = df["decisiveness"] * df["comp_stage_w"] * df["opp_w"] * df["type_mult"]
     return df
 
 
