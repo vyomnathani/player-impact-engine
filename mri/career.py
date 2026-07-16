@@ -106,7 +106,14 @@ def load_intl(path: str) -> pd.DataFrame:
     df["dec_adj"] = df["pre_margin"].map(winprob.points_value)
     df["cw"] = [decisive.intl_comp_stage_weight(c, s)
                 for c, s in zip(df["Competition"], df["Stage"])]
-    df["type_mult"] = [decisive.goal_type_multiplier(t) for t in df["Type"]]
+    # a goal is a penalty if the Type says so OR the explicit `penalty` flag is set
+    # (the flag is the source of truth; today it's all 0, but honour it if enriched).
+    types = df["Type"] if "Type" in df.columns else pd.Series([""] * len(df), index=df.index)
+    pens = (pd.to_numeric(df["penalty"], errors="coerce").fillna(0).astype(int)
+            if "penalty" in df.columns else pd.Series([0] * len(df), index=df.index))
+    disc = 1.0 - decisive.PENALTY_P_CONV
+    df["type_mult"] = [disc if (decisive.is_penalty(t) or p == 1) else 1.0
+                       for t, p in zip(types, pens)]
     df["weighted"] = df["dec_adj"] * df["cw"] * df["type_mult"]
     return df
 

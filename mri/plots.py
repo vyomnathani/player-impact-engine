@@ -89,11 +89,11 @@ def plot_by_scope(outdir="reports"):
     country = [s[n]["country_goals"] for n in names]
     fig, ax = plt.subplots(figsize=(7, 4.6))
     # stacked club (solid) + country (lighter), 2px surface gap via edgecolor
-    bc = ax.bar(names, club, 0.5, color=[COLOR[n] for n in names],
-                edgecolor=SURFACE, linewidth=2, zorder=3, label="Club")
-    bq = ax.bar(names, country, 0.5, bottom=club,
-                color=[COLOR[n] for n in names], alpha=0.45,
-                edgecolor=SURFACE, linewidth=2, zorder=3, label="Country")
+    ax.bar(names, club, 0.5, color=[COLOR[n] for n in names],
+           edgecolor=SURFACE, linewidth=2, zorder=3)
+    ax.bar(names, country, 0.5, bottom=club,
+           color=[COLOR[n] for n in names], alpha=0.45,
+           edgecolor=SURFACE, linewidth=2, zorder=3)
     for n, c, q in zip(names, club, country):
         ax.text(n, c / 2, f"{c}", ha="center", va="center", color="white", fontsize=10, fontweight="bold")
         ax.text(n, c + q / 2, f"{q}", ha="center", va="center", color=INK, fontsize=10, fontweight="bold")

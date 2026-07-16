@@ -30,3 +30,15 @@ def test_load_intl_parses_player_first_score_and_weights(tmp_path):
     assert abs(wc_final["weighted"] - winprob.points_value(0) * 5.0 * 1.0) < 1e-6
     pen = df.iloc[1]
     assert pen["type_mult"] == 1.0 - decisive.PENALTY_P_CONV   # penalty discounted
+
+
+def test_load_intl_honours_penalty_flag_when_type_blank(tmp_path):
+    """The `penalty` column is the source of truth: a row flagged penalty=1 must be
+    discounted even if the Type cell is blank (future-enrichment safety)."""
+    p = tmp_path / "i.csv"
+    p.write_text(
+        "Season,Competition,Stage,Date,Venue,Opponent,At_score,Result,Minute,Type,penalty\n"
+        "22/23,World Cup,Final,2022-12-18,N,France,1:0,3:3,23,,1\n"
+    )
+    df = career.load_intl(str(p))
+    assert df.iloc[0]["type_mult"] == 1.0 - decisive.PENALTY_P_CONV
