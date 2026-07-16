@@ -1,105 +1,98 @@
-# Messi vs Ronaldo — complete career production & realised impact (no xG)
+# Messi vs Ronaldo — elite-career production & realised impact (no xG)
 
-A reproducible, **no-xG** comparison of Lionel Messi and Cristiano Ronaldo built in two tiers:
+A reproducible, **no-xG** comparison of Lionel Messi and Cristiano Ronaldo across their **elite
+careers** — **Inter Miami and Al-Nassr are excluded entirely** — in two tiers:
 
-- **Tier 2 — complete career production (neutral).** Every senior goal and assist, club **and**
-  country, brought to **July 2026** and sourced with full provenance. This is the headline, presented
-  even-handedly with no "winner" claim.
-- **Tier 1 — realised decisiveness (the model's verdict).** A rigorous, minute-neutral model that
-  values each *actual* goal by the league-points swing of the scoreline it produced, weighted by
-  competition, stage, opponent and goal type (penalties discounted), plus **trophy counterfactuals**
-  that re-run La Liga and the Champions League *without* each player. Kept honest and clearly scoped;
-  tucked into an expandable section below.
+- **Tier 2 — complete production (neutral).** Every senior goal and assist for the elite clubs +
+  country, to **July 2026**, sourced with full provenance. Presented even-handedly.
+- **Tier 1 — realised decisiveness (the verdict).** Each *actual* goal valued by the league-points
+  swing of the scoreline it produced × competition/stage × opponent × **penalty discount**; assists
+  folded in **below** goals; plus trophy counterfactuals. Every international goal now carries its
+  **real tournament round** and **penalty flag**.
 
-> Every headline figure is cross-verified and recorded in [`data/raw/PROVENANCE.md`](data/raw/PROVENANCE.md).
-> Where sources disagree, the gap is written down rather than averaged away.
+> Elite clubs = Messi: Barcelona, PSG · Ronaldo: Sporting, Manchester United, Real Madrid, Juventus.
+> Every headline figure is cross-verified in [`data/raw/PROVENANCE.md`](data/raw/PROVENANCE.md).
 
 ---
 
-## Career production (all competitions, club + country, to July 2026)
+## Career production (elite clubs + country, to July 2026)
 
 | | Messi | Ronaldo |
 |---|--:|--:|
-| **Goals** | **919** | **976** |
-| — club | 794 | 830 |
+| **Goals** | **829** | **847** |
+| — club | 704 | 701 |
 | — country | 125 (Argentina) | 146 (Portugal) |
-| **Assists** | **419** | 306 |
-| — club | 354 | 264 |
+| **Assists** | **369** | 267 |
+| — club | 304 | 225 |
 | — country | 65 (record) | 42 |
-| **Goals + assists** | **1,338** | 1,282 |
+| **Goals + assists** | **1,198** | 1,114 |
 
 ![Career output — goals, assists, G+A](reports/career_totals.png)
 
-Messi leads on total goal involvements (1,338 vs 1,282) and **decisively on assists** (419 vs 306);
-Ronaldo leads on raw goals (976 vs 919), carried by a longer career and international volume.
+Goals are near-level (Ronaldo +18); Messi leads goal involvements by 84 and **assists by 102**.
 
 ![Goals — club vs country](reports/goals_club_vs_country.png)
 ![Goals by competition](reports/goals_by_competition.png)
 
-*Goals are itemised by competition (Wikipedia career-statistics tables + the per-goal international
-lists). Assists are recorded at the **team** level and are not split per competition — see Limitations.*
+**Messi goals by competition:** La Liga 474 · Champions League/continental 129 · Copa del Rey 56 ·
+friendlies 54 · WC qualifiers 36 · Ligue 1 22 · World Cup 21 · Copa América 14.
+**Ronaldo:** La Liga 311 · continental 143 · Premier League 103 · Serie A 81 · Euro qualifiers 41 ·
+national cups 41 · WC qualifiers 41 · friendlies 22 · Nations League 15 · Euros 14 · World Cup 11.
+
+*Goals are itemised by competition; assists are recorded at team level (see Limitations).*
 
 ---
 
-<details>
-<summary><b>▶ The model's verdict — realised decisiveness &amp; trophy counterfactuals (click to expand)</b></summary>
+<details open>
+<summary><b>▶ The model's verdict — combined career decisiveness (click to collapse)</b></summary>
 
-This is the opinionated layer. It is deliberately separated from the neutral numbers above because it
-encodes explicit, tunable assumptions about how much different goals *mattered*.
-
-### Combined career decisiveness — goals + assists
-
-The single weighted-impact score. Goals are valued per-goal (scoreline swing × competition/stage ×
-opponent × penalty discount); **assists are folded in at 0.75× the average goal in the same scope**, so
-a goal always outweighs an assist.
+Goals are valued per-goal (scoreline swing × competition/stage × opponent × penalty discount);
+**assists are folded in at 0.75× the average goal in the same scope**, so a goal always outweighs an
+assist. Club and country are summed into one combined score.
 
 ![Combined career decisiveness — goals + assists](reports/decisiveness_axes.png)
 
 | | Messi | Ronaldo |
 |---|--:|--:|
-| Goals decisiveness (club 2002–2023 + country) | 398.2 | **419.7** |
-| Assists decisiveness (0.75× weight) | **151.0** | 112.2 |
-| **COMBINED** | **549.2** | 531.9 |
-| — club goals + assists | 338.3 + 127.6 | 343.0 + 95.7 |
-| — country goals + assists | 59.9 + 23.4 | 76.7 + 16.5 |
+| Goals decisiveness (club + country) | 391.8 | **410.0** |
+| Assists decisiveness (0.75× weight) | **130.4** | 96.9 |
+| **COMBINED** | **🥇 522.2** | 506.9 |
+| — club goals + assists | 338.3 + 127.6 | 339.9 + 92.4 |
+| — country goals + assists | 53.5 + 2.8 | 70.0 + 4.5 |
 
-**Goals alone favour Ronaldo (419.7 > 398.2); once assists are added — even weighted below goals — it
-flips to Messi (549.2 > 531.9),** because Messi's assist edge (419 vs 306) is large. The flip holds at
-any assist weight ≥ ~0.5. Club decisiveness is near-level (Messi 338.3 vs Ronaldo 343.0); the club
-weighting is 2002–2023 with penalties discounted, and internationals are tournament-weighted.
+**Goals alone favour Ronaldo (410.0 > 391.8); adding assists — even weighted below goals — flips it
+to Messi (522.2 > 506.9),** on the strength of his 369-vs-267 assist lead. Club decisiveness is
+dead-level (338.3 vs 339.9).
+
+### International record — real rounds & penalties
+
+Every international goal now carries its sourced tournament round and penalty flag
+(**Messi 25 international penalties, Ronaldo 22** — discounted like all penalties).
+
+| Tournament (decisiveness) | Messi | Ronaldo |
+|---|--:|--:|
+| World Cup | **22.4** (21g) | 7.1 (11g) |
+| WC qualifiers | 16.7 (36g) | 20.1 (41g) |
+| European Championship | — | 13.6 (14g) |
+| Euro qualifiers | — | 14.8 (41g) |
+| Copa América | 8.1 (14g) | — |
+| Nations League | — | 9.8 (15g) |
+| Friendlies | 6.2 (54g) | 3.4 (22g) |
+| **Country total** | **53.5** | **70.0** |
+
+Messi's international value is concentrated in the **World Cup** (won it, top weight); Ronaldo's is
+spread across more tournaments and qualifiers.
 
 ### Trophy counterfactuals — remove the player, re-run the competition
 
-The sharpest, most honest result. Re-running the actual results without each player's contributions:
-
 | Titles their contributions were **decisive** to | Messi | Ronaldo |
 |---|--:|--:|
-| **La Liga** (remove goals + assists, re-rank the table) | **3** | 1 |
+| **La Liga** (remove goals + assists, re-rank) | **3** | 1 |
 | **Champions League** (re-run every knockout tie) | 0 | **3** |
 
-- **La Liga (2014/15–2017/18):** without Messi's goals+assists Barcelona drop from champions to 3rd–4th
-  in **three** title seasons; without Ronaldo, Real Madrid lose only their 2016/17 title.
-- **Champions League:** Ronaldo's goals were decisive to **all three** Real Madrid titles (out in the QF
-  in 2015/16 & 2016/17, the 2017/18 R16 to penalties without him); Messi's one title (2014/15) **would
-  still have been won** without his goals (Suárez/Neymar carried the knockouts).
-- **Stakes-weighted window swing (2014–18, penalties discounted):** Messi 119.1 vs Ronaldo 123.1 — dead
-  level on La Liga, the gap is entirely the Champions League.
-
-**The one-line verdict:** *Messi owned La Liga and leads career creation; Ronaldo owned Europe.* Both
-facts fall out of the same model.
-
-### How a goal/assist is valued
-
-`value = decisiveness(scoreline) × competition-stage × opponent × goal-type` (assist = 0.75× the goal it creates)
-
-- **Decisiveness** — the minute-neutral league-points swing of the scoreline the goal produced (a 1–0
-  winner ≫ a 4–0 fourth goal), from the running score. No xG.
-- **Competition × stage** — La Liga `1.0`; Champions League `group 1.0 → final 3.2`; **World Cup final
-  `5.0` > CL final** (rarity premium); **Euro > Copa América** at every stage; qualifiers `1.0`,
-  friendlies `0.3`.
-- **Goal type** — an open-play goal counts full; a **penalty is credited only at its edge over an
-  average taker** (≈0.22× the swing), so an open-play CL goal ≫ a World-Cup-final penalty.
-- **Opponent** — finishing-position band × league-quality coefficient.
+Messi's goals+assists swung three La Liga titles (2014/15, 2015/16, 2017/18); Ronaldo's swung one
+(2016/17). Ronaldo's goals were decisive to **all three** of Real Madrid's Champions League titles;
+Messi's one CL title (2014/15) would still have been won without his goals.
 
 </details>
 
@@ -107,25 +100,20 @@ facts fall out of the same model.
 
 ## Limitations & honesty
 
-- **Tier 1 club decisiveness covers 2002–2023** (the committed per-goal club logs with real running
-  scores — the competitive peak). Recent MLS/Saudi seasons are low-weight and are captured in the
-  complete Tier 2 totals; they are **not** back-filled into the per-goal model, because sourcing ~200
-  accurate per-goal running scores would mean inventing data.
-- **International penalties are not flagged per goal** (Wikipedia's international-goal tables don't mark
-  them), so the international axis treats them as open play — which **overcredits penalty-heavy
-  international scorers (notably Ronaldo)**. The **club** verdict uses real per-goal penalty flags and is
-  the primary honest verdict; the international axis is caveated context.
-- **Intra-tournament rounds below the final aren't inferred** — a World Cup semifinal goal is weighted at
-  the tournament base, not a knockout premium, unless the source labels it a final. Conservative by design.
-- **Assists are recorded at the team level**, not split per competition (per-competition assist data
-  isn't uniformly sourceable). Club/country totals are authoritative; per-club splits beyond the
-  well-documented ones (Barcelona 269, Real Madrid 131, Inter Miami 50, Argentina 65, Portugal 42) are
-  reconciled to the authoritative club total.
-- The weights are **explicit assumptions**, tunable in one place (`mri/decisive.py`), and were **not**
-  reverse-engineered to make either player win. The combined club+country scalar is assumption-dependent;
-  the separate axes are the honest view.
+- **Assists are the softest part of the verdict.** Goals are valued scoreline-by-scoreline; assists
+  are valued as `count × average-goal-decisiveness × 0.75` at club/country level — not per-scoreline,
+  and **not split by competition**. Since the combined-score flip to Messi is driven by assists, the
+  headline rests partly on this cruder component.
+- **International opponent strength is not weighted** (a World Cup goal vs a minnow scores like one vs
+  Brazil); the club model does weight opponent quality.
+- The **2026 World Cup** uses a 48-team format with a Round of 32; a couple of 2026 knockout goals are
+  classified as "Round of 16" (the nearest bracket the model encodes).
+- Weights are **explicit, tunable assumptions** (`mri/decisive.py`), not calibrated against ground
+  truth — there is no backtest for "decisiveness." The assist weight (0.75) is tunable; Messi leads
+  the combined score at any assist weight ≥ ~0.5.
 
-Full sourcing, retrieval dates, and every reconciliation are in [`data/raw/PROVENANCE.md`](data/raw/PROVENANCE.md).
+Full sourcing (Wikipedia international-goal lists with penalty daggers, career-statistics tables,
+per-goal round research, cross-checks) is in [`data/raw/PROVENANCE.md`](data/raw/PROVENANCE.md).
 
 ---
 
@@ -135,22 +123,11 @@ Full sourcing, retrieval dates, and every reconciliation are in [`data/raw/PROVE
 pip install -r requirements.txt
 
 python -m mri.compare "messi" "ronaldo"   # career totals + La Liga + all-comp + UCL counterfactual
-python -m mri.career_totals               # complete goals + assists by competition/team
-python -m mri.career                      # club vs country decisiveness axes + combined + sensitivity
+python -m mri.career_totals               # goals + assists by competition
+python -m mri.career                      # combined career decisiveness (goals + assists)
 python -m mri.decisive                    # weighted swing + La Liga trophy counterfactual
 python -m mri.cl_results                  # Champions League trophy counterfactual
-python -c "from mri import plots; plots.generate_all()"   # regenerate the README plots
+python -c "from mri import plots; plots.generate_all()"   # regenerate README plots
 
 pytest -q          # full suite (offline)
-python selftest.py # dependency-light core checks
 ```
-
-`compare.py` also runs a generic La Liga (2014/15–2017/18) comparison for **any** two players via the
-committed shot dataset — e.g. `python -m mri.compare "bale" "griezmann"`.
-
-## Data sources
-
-- **Historical / peak-years:** committed per-goal club logs (2002–2023) and the La Liga shot dataset.
-- **Complete career (2023–2026 + internationals + assists):** Wikipedia career-statistics and
-  international-goal-list tables (parsed deterministically), cross-checked against Transfermarkt,
-  messivsronaldo.app, cristiano1000goals.com and messixronaldo.com. See `data/raw/PROVENANCE.md`.

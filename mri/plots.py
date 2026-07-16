@@ -186,8 +186,12 @@ def plot_decisiveness(outdir="reports"):
                        Patch(facecolor=MUTED, alpha=0.45, label="Assists (0.75× weight)")],
               frameon=False, loc="upper center", fontsize=9, labelcolor=INK2)
     ax.margins(y=0.16)
-    fig.text(0.5, -0.02, "Goals-only the order is Ronaldo 419.7 > Messi 398.2; adding assists "
-             "(below goals) flips it to Messi.", ha="center", va="top", color=MUTED, fontsize=8.5)
+    gm, gr = cd["Messi"]["goals"], cd["Ronaldo"]["goals"]
+    lead_g = "Ronaldo" if gr > gm else "Messi"
+    lead_c = "Messi" if goals[0] + assists[0] > goals[1] + assists[1] else "Ronaldo"
+    fig.text(0.5, -0.02, f"Goals-only leads {lead_g} ({max(gm, gr):g} > {min(gm, gr):g}); "
+             f"adding assists (weighted below goals) leads {lead_c}. Inter Miami & Al-Nassr excluded.",
+             ha="center", va="top", color=MUTED, fontsize=8.5)
     return _save(fig, outdir, "decisiveness_axes")
 
 

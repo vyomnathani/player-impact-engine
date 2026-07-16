@@ -70,8 +70,16 @@ def comp_weight(comp: str, matchday) -> float:
 _SEASON_FIX = {"11-Dec": "11/12", "Dec-13": "12/13"}
 
 
+# Clubs excluded from the analysis entirely (per user directive): the late-career
+# low-competition spells. Messi's goal log has no Inter Miami rows; Ronaldo's has
+# a partial Al-Nassr 22/23 that is dropped here.
+EXCLUDE_CLUBS = {"Inter Miami CF", "Al-Nassr FC", "Al-Nassr"}
+
+
 def load(path: str) -> pd.DataFrame:
     df = pd.read_csv(path)
+    if "Club" in df.columns:
+        df = df[~df["Club"].isin(EXCLUDE_CLUBS)].copy()
     df["Season"] = df["Season"].astype(str).replace(_SEASON_FIX)
     df = df[df["Season"].str.match(r"^\d{2}/\d{2}$")].copy()   # drop any remaining junk
     df["competition"] = df["Competition"].replace({"Champions League": "UEFA Champions League"})

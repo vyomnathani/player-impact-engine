@@ -27,12 +27,15 @@ sourced numbers and this table records the (small) gaps.
   - Senior-goal tables only (youth tables excluded).
 - **Columns:** the `At_score` running score is the score **after** the goal with
   the player's national team first (verified: 100% of rows have the player's team
-  score ≥ 1 after scoring). En-dashes and footnote markers (‡) stripped.
-- **Competition/Stage mapping:** derived from the Competition string. Wikipedia
-  separates "… World Cup final" and "… Nations League Finals", so finals get the
-  Final/Semi weight; **intra-tournament rounds below the final are NOT inferred**
-  (a semifinal group-labelled goal is weighted at the tournament base). This is a
-  deliberate, conservative choice — we do not fabricate rounds we can't source.
+  score ≥ 1 after scoring). The double-dagger (‡) on a Score cell marks a **penalty**
+  (Wikipedia legend) → parsed to `penalty=1`: **Messi 25, Ronaldo 22** international
+  penalties, each discounted like all penalties.
+- **Round (Stage) sourced per goal.** The exact round of every finals-phase goal
+  (Group Stage / Round of 16 / Quarter-Finals / Semi-Finals / Final) was sourced by a
+  29-agent research pass (one per player×tournament), each verifying the match by
+  date+opponent against Wikipedia's bracket, then joined back by goal index.
+  Qualifiers/friendlies take the tournament base weight. (2026 WC's Round of 32 is
+  folded into "Round of 16", the nearest encoded bracket.)
 ### `career_totals_messi.csv`, `career_totals_ronaldo.csv` (Tier 2 — complete totals)
 - **Goals + appearances (by club × competition-category):** parsed deterministically
   from the **Wikipedia "Career statistics" club table** (`action=parse` API +
@@ -40,27 +43,17 @@ sourced numbers and this table records the (small) gaps.
   excluded). Categories are Wikipedia's own: League / National Cup / League Cup /
   Continental / Other. Retrieved 2026-07-17.
 - **Country goals (by competition):** counted from the per-goal `intl_goals_*.csv`.
-- **Reconciled career totals (sourced):**
-  - **Messi — 919 goals** (794 senior club [Barcelona 672, PSG 32, Inter Miami 90] +
-    125 Argentina); **~419 assists** (354 club + 65 country).
-  - **Ronaldo — 976 goals** (830 senior club [Sporting 5, Man Utd 145, Real Madrid 450,
-    Juventus 101, Al-Nassr 129] + 146 Portugal); **306 assists** (264 club + 42 country).
-  - Both match the user's ballpark (Messi 919; Ronaldo "close to 975"); cross-checked
-    against messixronaldo.com (Messi 919 / Ronaldo 974, July 2026) and the Wikipedia
-    lead ("over 970" for Ronaldo).
-- **Assists (by team):** total career assists and the club/country split are authoritative
-  (Ronaldo 306 = 264 + 42; Messi ~419 = 354 + 65). Per-club figures: Barcelona 269,
-  Inter Miami 50, Argentina 65, Real Madrid 131, Portugal 42 are individually sourced;
-  the remaining per-club splits (PSG, Man Utd, Juventus, Al-Nassr, Sporting) are
-  reconciled to the authoritative club total. **Assists are recorded at the team level**
-  (placed on each team's league row) — they are **not** split per competition, so the
-  by-competition view shows goals only. Sources: messivsronaldo.app, cristiano1000goals.com,
-  Wikipedia, cross-checked.
-
-- **KNOWN LIMITATION — international penalties:** these Wikipedia tables do not
-  reliably flag penalties, so `penalty=0` for all international rows. International
-  decisiveness therefore treats international penalties as open play, which
-  **overcredits penalty-heavy international scorers (notably Ronaldo)**. The
-  **club** Tier-1 verdict uses real per-goal penalty flags (the club logs' `Type`
-  column) and is the primary honest verdict; the international axis is caveated
-  context. Counts: Messi 125 intl goals, Ronaldo 146.
+- **EXCLUSION (per directive): Inter Miami and Al-Nassr dropped from every tier.**
+- **Reconciled elite-career totals (sourced):**
+  - **Messi — 829 goals** (704 club [Barcelona 672, PSG 32] + 125 Argentina);
+    **369 assists** (304 club + 65 country).
+  - **Ronaldo — 847 goals** (701 club [Sporting 5, Man Utd 145, Real Madrid 450,
+    Juventus 101] + 146 Portugal); **267 assists** (225 club + 42 country).
+  - Derived from the full sourced totals (Messi 919 / Ronaldo 976 all-clubs; cross-
+    checked vs messixronaldo.com July 2026) minus Inter Miami (90 G / 50 A) and
+    Al-Nassr (129 G / 39 A).
+- **Assists (by team):** club/country split authoritative. Per-club figures Barcelona
+  269, Real Madrid 131, Argentina 65, Portugal 42 individually sourced; PSG, Man Utd,
+  Juventus, Sporting reconciled to the authoritative club total. **Assists are recorded
+  at the team level** (not split per competition), so the by-competition view shows
+  goals only. Sources: messivsronaldo.app, cristiano1000goals.com, Wikipedia.

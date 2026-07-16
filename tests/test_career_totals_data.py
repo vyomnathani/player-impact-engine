@@ -8,9 +8,10 @@ from mri import career_totals as ct
 FILES = {"Messi": "data/raw/career_totals_messi.csv",
          "Ronaldo": "data/raw/career_totals_ronaldo.csv"}
 COLS = {"season", "competition", "scope", "team", "apps", "goals", "assists", "source"}
-# sourced actuals (July 2026): Messi 919 goals / ~419 assists; Ronaldo 976 goals / 306 assists.
-GOAL_BAND = {"Messi": (905, 935), "Ronaldo": (960, 990)}
-ASSIST_BAND = {"Messi": (405, 435), "Ronaldo": (295, 315)}
+# Inter Miami & Al-Nassr EXCLUDED (per directive). Elite clubs + country, July 2026:
+# Messi 829 goals (704 club + 125 Argentina) / 369 assists; Ronaldo 847 (701 + 146) / 267.
+GOAL_BAND = {"Messi": (815, 845), "Ronaldo": (835, 860)}
+ASSIST_BAND = {"Messi": (355, 385), "Ronaldo": (255, 280)}
 
 
 @pytest.mark.parametrize("name,path", FILES.items())

@@ -102,7 +102,7 @@ def main(argv=None):
     tot_paths = [CAREER_TOTALS.get(r["name"].lower()) for r in reps]
     if all(tot_paths):
         print("=" * 70)
-        print("CAREER TOTALS — all competitions, club + country, sourced (to July 2026)")
+        print("CAREER TOTALS — elite clubs + country, sourced (Inter Miami/Al-Nassr excluded, to July 2026)")
         print("=" * 70)
         sums = [career_totals.career_summary(career_totals.load_totals(p)) for p in tot_paths]
         print(f"{'':<22}{reps[0]['name']:<24}{reps[1]['name']}")

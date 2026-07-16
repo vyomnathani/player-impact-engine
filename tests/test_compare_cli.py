@@ -11,4 +11,4 @@ def test_compare_prints_career_totals(capsys):
     compare.main(["messi", "ronaldo"])
     out = capsys.readouterr().out.lower()
     assert "assists" in out and ("career totals" in out or "career total" in out)
-    assert "919" in out and "976" in out          # the reconciled career goal totals
+    assert "829" in out and "847" in out          # goal totals, Inter Miami/Al-Nassr excluded
