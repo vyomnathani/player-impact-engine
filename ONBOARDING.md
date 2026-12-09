@@ -1,76 +1,101 @@
-# Onboarding — Messi vs Ronaldo impact model
+# Onboarding: Player Impact Engine
 
-Handoff for anyone picking this up. Pairs with `README.md` (which is the
-user-facing writeup); this file is the "how to continue the work" view.
+Notes for whoever works on this next. `README.md` is the public write-up; this file covers how
+the repo is put together and what to watch out for.
 
-## What it is
+## State
 
-A **no-xG, realised-decisiveness + trophy-impact** comparison of Messi and Ronaldo.
-It started as a shot-level study and grew into: how decisive were their actual
-goals & assists to results and trophies, weighted by competition / stage /
-opponent, plus counterfactuals that re-run La Liga and the Champions League
-*without* them. Covers the 2014/15–2017/18 deep dive **and** full careers
-(2002–2023).
-
-## Current state
-
-- **Git:** initialised at repo root, branch `main`, one clean commit, **not pushed**
-  (no remote yet). Working tree clean. To publish: `git remote add origin <url> && git push -u origin main`.
-- **Tests:** `python selftest.py` (103 checks, dependency-free) + `pytest -q` (130) — all green, all offline.
-- **Offline:** the La Liga comparison works for **any** player with no network
-  (committed shot dataset). Messi/Ronaldo all-competition + career analyses are
-  offline too (committed goal logs, CL results, standings). Only `mri.run` /
-  `mri.decisive` still hit live Understat (cached; retry + clean error on failure).
+- Branch `main`. The complete-career work (goals and assists, international rounds and
+  penalties, real-scoreline assist valuation, plots) is merged.
+- Tests: `pytest -q` (149 tests) and `python selftest.py` (103 checks). Both run offline.
+- CI: `.github/workflows/tests.yml` runs both on Python 3.12 and 3.13, then checks that
+  `exports/site_data.json` is current and that `mri.compare` runs.
+- Dependencies are pinned in `requirements.txt`. pandas 3.x needs Python 3.11 or newer.
+- Code is MIT licensed. Data keeps its source terms (README, "Data and attribution").
 
 ## Run it
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m mri.compare "messi" "ronaldo"   # any two La Liga players, offline
-python -m mri.compare "griezmann" "bale"
-python -m mri.career                      # full-career decisiveness + league-scoring
-python -m mri.decisive                    # 2014-18 weighted swing + La Liga trophy counterfactual
-python -m mri.cl_results                  # Champions League knockout trophy counterfactual
-python -m mri.run                         # original shot study (LIVE Understat)
-python selftest.py && pytest -q
+pytest -q && python selftest.py
+python -m mri.compare "messi" "ronaldo"     # any two La Liga players, offline
+python -m mri.career                        # career decisiveness with 95% CI
+python -m mri.career_totals
+python -m mri.cl_results
+python scripts/export_site_data.py          # regenerate exports/site_data.json
 ```
 
-## Modules (mri/)
+## Modules (`mri/`)
 
-- `compare.py` — head-to-head CLI (orchestrator).
-- `laliga.py` — **offline** La Liga engine (any player) from committed shots; derives the league table too.
-- `career.py` — entire-career decisiveness (all comps) + league-scoring adjustment.
-- `decisive.py` — realised decisiveness, competition/stage/opponent weights, La Liga trophy counterfactual, penalties, teammate-adjusted split.
-- `cl_results.py` — Champions League results parsing (footballcsv + openfootball) + knockout/group trophy counterfactual.
-- `opponent_strength.py`, `points_added.py`, `winprob.py`, `leverage.py`, `wowy.py` — analytical core (pure, tested).
-- `metrics.py` / `creation.py` / `baseline.py` — original shot study. `schema.py` / `ingest.py` — Understat normalise + cache/retry.
+- `compare.py`: head-to-head CLI. La Liga section for any player; career totals, all-competition
+  swing and Champions League counterfactual for Messi and Ronaldo.
+- `laliga.py`: offline La Liga engine built on `data/raw/laliga_shots/`. Derives the league
+  table from match results.
+- `career.py`: career decisiveness (club and international goals, assists, bootstrap CI).
+- `career_totals.py`: sourced career totals by competition and team.
+- `decisive.py`: weights (competition/stage, opponent band, league coefficient, penalty
+  discount, assist weight 0.75) and the 2014–18 swing. Its `main()` fetches live Understat.
+- `cl_results.py`: Champions League results parsing and knockout/group counterfactuals.
+- `plots.py`: the charts in `reports/`.
+- `winprob.py`, `leverage.py`, `points_added.py`, `opponent_strength.py`, `wowy.py`: analytical
+  core, pure functions, tested.
+- `metrics.py`, `creation.py`, `baseline.py`, `run.py`: the original xG-era shot study.
+- `schema.py`, `ingest.py`: Understat normalisation, and the only network code (cache + retry).
 
-## Data (`data/raw/`, committed; `data/cache/` gitignored)
+## Scripts
 
-- `laliga_shots/` — full La Liga shots 2014–18, every match & player (Understat schema, douglasbc).
-- `messi_goals.csv` / `ronaldo_goals.csv` — full-career per-goal logs (azminewasi).
-- `cl_2014-15.csv`, `cl_2015-16.csv` (footballcsv) + `cl_2016-17.txt`, `cl_2017-18.txt` (openfootball) — CL results.
-- `league_standings.csv` — big-5 final tables (opponent weighting).
-- `league_scoring.csv` — real goals/game per league-season (football-data; career league-scoring adjustment).
+- `scripts/export_site_data.py`: writes `exports/site_data.json` for the portfolio site. The
+  La Liga roster is the `LALIGA_ROSTER` list at the top. Schema in the README. Use `--check`
+  to test whether the committed file is current.
+- `scripts/build_league_standings.py`: rebuilds `data/raw/league_standings.csv` from CC0 match
+  results. Needs network. `--check` compares without writing.
 
-## Headline results
+## Data (`data/raw/`, committed; `data/cache/` is gitignored)
 
-- 2014–18 La Liga, teammate/opponent-controlled: **Messi ~1.6×**.
-- 2014–18 all-comps weighted swing: **Ronaldo 144.7 vs Messi 131.0** (gap = Champions League).
-- Trophy scorecard: La Liga titles their G+A swung — **Messi 3, Ronaldo 1**; CL titles their goals decided — **Ronaldo 3, Messi 0**.
-- **Careers** (all comps, league-scoring adjusted): weighted decisiveness **Ronaldo 403.8 vs Messi 377.8**.
-- One line: *Messi owned La Liga; Ronaldo owned Europe* — which is why league metrics favour Messi while the era's Ballon d'Ors went to Ronaldo.
+- `laliga_shots/`: La Liga shots 2014–18, every match and player (Understat, via douglasbc).
+- `messi_goals.csv`, `ronaldo_goals.csv`: per-goal club logs (azminewasi).
+- `intl_goals_*.csv`, `career_totals_*.csv`, `assist_scorelines_*.csv`: see `PROVENANCE.md`.
+- `cl_*`: Champions League results (footballcsv, openfootball).
+- `league_standings.csv`, `league_scoring.csv`: CC0 football-data mirror.
+- `understat_leagues/` (gitignored, local only): extra Understat seasons used once to build
+  `assist_scorelines_*.csv`.
 
-## Gotchas (read before extending)
+## Current headline numbers
 
-1. **Understat throttles/blocks this IP** — the `player.get_shot_data()` and team endpoints reset (ConnectionReset 54). Don't build on live Understat for `compare`; it's offline by design. New live fetches go through `ingest._cached` (`_retry` + `FetchError`).
-2. **Excel-mangled seasons in the goal logs**: `"11-Dec"` = 2011/12 (Messi's 73-goal year), `"Dec-13"` = 2012/13. `career.py:_SEASON_FIX` remaps them — replicate for any new goal-log parsing or you'll silently drop prime seasons.
-3. **La Liga shots dataset** stores `season`/`player_id` as floats (`"2015.0"`, `"2097.0"`); `laliga._int_str` normalises.
-4. **Name resolution**: whole-word beats substring, ties by minutes/shots (`"bale"` → Gareth Bale, not "Balenziaga"). Regression-tested.
-5. **All weights are explicit & tunable**: `decisive.COMP_STAGE_WEIGHT`, `LEAGUE_COEF`, position bands; `career._COMP_AVG`. The verdict's *direction* is robust; magnitude moves with weights.
+Printed by the commands above; `exports/site_data.json` has all of them.
 
-## Pending / next steps
+- Career (elite clubs + country, to July 2026): goals Messi 829, Ronaldo 847; assists 369, 267.
+- Career decisiveness: goals Messi 391.8, Ronaldo 410.0; combined 525.0 (CI 515.4–534.3) vs
+  514.6 (CI 502.3–526.5). The intervals overlap.
+- 2014/15–2017/18 all-competition weighted swing: Messi 119.1, Ronaldo 123.1.
+- La Liga 2014–18: points added Messi 82, Ronaldo 74. Titles lost without them: Messi 3,
+  Ronaldo 1. Champions League titles lost without their goals: Messi 0, Ronaldo 2, plus one
+  that goes to penalties.
 
-- **Copa del Rey (and other cup) round-by-round trophy counterfactual** — needs a cup *results* dataset (only La Liga + CL results ingested). Barça won the Copa 2015–18; that "finish without him" isn't computed. Same parser-and-counterfactual approach as `cl_results.py`.
-- **Goal-level CL/cup assists** — currently season counts only (in the score, not the CL counterfactual). No free per-tie assist source found; would slightly strengthen Messi in Europe.
-- **Generalise `career`/all-comps to arbitrary players** — currently bundled goal logs are Messi/Ronaldo only.
+Older figures you may see elsewhere (an earlier site, old notes) came from versions of the
+model before the penalty discount and the assist changes: 2014–18 swing Ronaldo 144.7 vs
+Messi 131.0, career weighted decisiveness Ronaldo 403.8 vs Messi 377.8. They are superseded.
+
+## Gotchas
+
+1. Understat refuses or resets live requests from this setup. Keep new features on the
+   committed data; anything live goes through `ingest._cached` (retry + `FetchError`).
+2. The goal logs have Excel-mangled seasons: `"11-Dec"` is 2011/12 and `"Dec-13"` is 2012/13.
+   `career._SEASON_FIX` remaps them. Any new goal-log parsing has to do the same or it drops
+   prime seasons.
+3. The La Liga shot data stores `season` and `player_id` as floats (`"2015.0"`);
+   `laliga._int_str` normalises them.
+4. Name resolution prefers whole words, then ties by shot volume (`"bale"` → Gareth Bale).
+   Regression-tested.
+5. The weights are tunable assumptions (`decisive.COMP_STAGE_WEIGHT`, `LEAGUE_COEF`, position
+   bands, `ASSIST_WEIGHT`). The combined career ranking flips between assist weights 0.45 and 0.5.
+6. Modules read `data/raw/...` by relative path, so run commands from the repo root.
+
+## Open items
+
+- Copa del Rey and other cup counterfactuals need a round-by-round cup results dataset.
+- Champions League assists are season counts, so they count in the swing but not in the CL
+  counterfactual.
+- Career and all-competition analysis only covers Messi and Ronaldo (goal logs exist for them
+  only).

@@ -1,0 +1,899 @@
+{
+  "schema_version": 1,
+  "generated_by": "scripts/export_site_data.py",
+  "laliga_comparator": {
+    "competition": "La Liga",
+    "seasons": [
+      "14/15",
+      "15/16",
+      "16/17",
+      "17/18"
+    ],
+    "method": "Goals and assists from the committed Understat shot data. points_added = league points the team would lose if the player's goals and assists in each match were removed. without_position re-ranks the table with only that team's points reduced.",
+    "players": [
+      {
+        "query": "messi",
+        "name": "Lionel Messi",
+        "goals": 140,
+        "assists": 55,
+        "points_added": 82,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Barcelona",
+            "points_added": 18,
+            "actual_position": 1,
+            "actual_points": 94,
+            "without_position": 4,
+            "without_points": 76
+          },
+          {
+            "season": "15/16",
+            "team": "Barcelona",
+            "points_added": 16,
+            "actual_position": 1,
+            "actual_points": 91,
+            "without_position": 3,
+            "without_points": 75
+          },
+          {
+            "season": "16/17",
+            "team": "Barcelona",
+            "points_added": 24,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 5,
+            "without_points": 66
+          },
+          {
+            "season": "17/18",
+            "team": "Barcelona",
+            "points_added": 24,
+            "actual_position": 1,
+            "actual_points": 93,
+            "without_position": 4,
+            "without_points": 69
+          }
+        ]
+      },
+      {
+        "query": "cristiano ronaldo",
+        "name": "Cristiano Ronaldo",
+        "goals": 134,
+        "assists": 38,
+        "points_added": 74,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Real Madrid",
+            "points_added": 19,
+            "actual_position": 2,
+            "actual_points": 92,
+            "without_position": 5,
+            "without_points": 73
+          },
+          {
+            "season": "15/16",
+            "team": "Real Madrid",
+            "points_added": 18,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 3,
+            "without_points": 72
+          },
+          {
+            "season": "16/17",
+            "team": "Real Madrid",
+            "points_added": 18,
+            "actual_position": 1,
+            "actual_points": 93,
+            "without_position": 3,
+            "without_points": 75
+          },
+          {
+            "season": "17/18",
+            "team": "Real Madrid",
+            "points_added": 19,
+            "actual_position": 3,
+            "actual_points": 76,
+            "without_position": 7,
+            "without_points": 57
+          }
+        ]
+      },
+      {
+        "query": "luis suarez",
+        "name": "Luis Suárez",
+        "goals": 110,
+        "assists": 55,
+        "points_added": 67,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Barcelona",
+            "points_added": 11,
+            "actual_position": 1,
+            "actual_points": 94,
+            "without_position": 2,
+            "without_points": 83
+          },
+          {
+            "season": "15/16",
+            "team": "Barcelona",
+            "points_added": 24,
+            "actual_position": 1,
+            "actual_points": 91,
+            "without_position": 3,
+            "without_points": 67
+          },
+          {
+            "season": "16/17",
+            "team": "Barcelona",
+            "points_added": 14,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 3,
+            "without_points": 76
+          },
+          {
+            "season": "17/18",
+            "team": "Barcelona",
+            "points_added": 18,
+            "actual_position": 1,
+            "actual_points": 93,
+            "without_position": 3,
+            "without_points": 75
+          }
+        ]
+      },
+      {
+        "query": "neymar",
+        "name": "Neymar",
+        "goals": 59,
+        "assists": 30,
+        "points_added": 27,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Barcelona",
+            "points_added": 8,
+            "actual_position": 1,
+            "actual_points": 94,
+            "without_position": 2,
+            "without_points": 86
+          },
+          {
+            "season": "15/16",
+            "team": "Barcelona",
+            "points_added": 10,
+            "actual_position": 1,
+            "actual_points": 91,
+            "without_position": 3,
+            "without_points": 81
+          },
+          {
+            "season": "16/17",
+            "team": "Barcelona",
+            "points_added": 9,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 2,
+            "without_points": 81
+          }
+        ]
+      },
+      {
+        "query": "benzema",
+        "name": "Karim Benzema",
+        "goals": 55,
+        "assists": 32,
+        "points_added": 31,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Real Madrid",
+            "points_added": 4,
+            "actual_position": 2,
+            "actual_points": 92,
+            "without_position": 2,
+            "without_points": 88
+          },
+          {
+            "season": "15/16",
+            "team": "Real Madrid",
+            "points_added": 14,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 3,
+            "without_points": 76
+          },
+          {
+            "season": "16/17",
+            "team": "Real Madrid",
+            "points_added": 7,
+            "actual_position": 1,
+            "actual_points": 93,
+            "without_position": 2,
+            "without_points": 86
+          },
+          {
+            "season": "17/18",
+            "team": "Real Madrid",
+            "points_added": 6,
+            "actual_position": 3,
+            "actual_points": 76,
+            "without_position": 4,
+            "without_points": 70
+          }
+        ]
+      },
+      {
+        "query": "gareth bale",
+        "name": "Gareth Bale",
+        "goals": 55,
+        "assists": 23,
+        "points_added": 27,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Real Madrid",
+            "points_added": 10,
+            "actual_position": 2,
+            "actual_points": 92,
+            "without_position": 2,
+            "without_points": 82
+          },
+          {
+            "season": "15/16",
+            "team": "Real Madrid",
+            "points_added": 8,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 3,
+            "without_points": 82
+          },
+          {
+            "season": "16/17",
+            "team": "Real Madrid",
+            "points_added": 3,
+            "actual_position": 1,
+            "actual_points": 93,
+            "without_position": 2,
+            "without_points": 90
+          },
+          {
+            "season": "17/18",
+            "team": "Real Madrid",
+            "points_added": 6,
+            "actual_position": 3,
+            "actual_points": 76,
+            "without_position": 4,
+            "without_points": 70
+          }
+        ]
+      },
+      {
+        "query": "griezmann",
+        "name": "Antoine Griezmann",
+        "goals": 79,
+        "assists": 23,
+        "points_added": 67,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Atletico Madrid",
+            "points_added": 14,
+            "actual_position": 3,
+            "actual_points": 78,
+            "without_position": 5,
+            "without_points": 64
+          },
+          {
+            "season": "15/16",
+            "team": "Atletico Madrid",
+            "points_added": 18,
+            "actual_position": 3,
+            "actual_points": 88,
+            "without_position": 3,
+            "without_points": 70
+          },
+          {
+            "season": "16/17",
+            "team": "Atletico Madrid",
+            "points_added": 15,
+            "actual_position": 3,
+            "actual_points": 78,
+            "without_position": 6,
+            "without_points": 63
+          },
+          {
+            "season": "17/18",
+            "team": "Atletico Madrid",
+            "points_added": 20,
+            "actual_position": 2,
+            "actual_points": 79,
+            "without_position": 6,
+            "without_points": 59
+          }
+        ]
+      },
+      {
+        "query": "iniesta",
+        "name": "Andrés Iniesta",
+        "goals": 2,
+        "assists": 8,
+        "points_added": 3,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Barcelona",
+            "points_added": 0,
+            "actual_position": 1,
+            "actual_points": 94,
+            "without_position": 1,
+            "without_points": 94
+          },
+          {
+            "season": "15/16",
+            "team": "Barcelona",
+            "points_added": 0,
+            "actual_position": 1,
+            "actual_points": 91,
+            "without_position": 1,
+            "without_points": 91
+          },
+          {
+            "season": "16/17",
+            "team": "Barcelona",
+            "points_added": 1,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 2,
+            "without_points": 89
+          },
+          {
+            "season": "17/18",
+            "team": "Barcelona",
+            "points_added": 2,
+            "actual_position": 1,
+            "actual_points": 93,
+            "without_position": 1,
+            "without_points": 91
+          }
+        ]
+      },
+      {
+        "query": "modric",
+        "name": "Luka Modric",
+        "goals": 5,
+        "assists": 15,
+        "points_added": 6,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Real Madrid",
+            "points_added": 0,
+            "actual_position": 2,
+            "actual_points": 92,
+            "without_position": 2,
+            "without_points": 92
+          },
+          {
+            "season": "15/16",
+            "team": "Real Madrid",
+            "points_added": 2,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 2,
+            "without_points": 88
+          },
+          {
+            "season": "16/17",
+            "team": "Real Madrid",
+            "points_added": 1,
+            "actual_position": 1,
+            "actual_points": 93,
+            "without_position": 1,
+            "without_points": 92
+          },
+          {
+            "season": "17/18",
+            "team": "Real Madrid",
+            "points_added": 3,
+            "actual_position": 3,
+            "actual_points": 76,
+            "without_position": 3,
+            "without_points": 73
+          }
+        ]
+      },
+      {
+        "query": "isco",
+        "name": "Isco",
+        "goals": 24,
+        "assists": 31,
+        "points_added": 30,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Real Madrid",
+            "points_added": 5,
+            "actual_position": 2,
+            "actual_points": 92,
+            "without_position": 2,
+            "without_points": 87
+          },
+          {
+            "season": "15/16",
+            "team": "Real Madrid",
+            "points_added": 6,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 3,
+            "without_points": 84
+          },
+          {
+            "season": "16/17",
+            "team": "Real Madrid",
+            "points_added": 10,
+            "actual_position": 1,
+            "actual_points": 93,
+            "without_position": 2,
+            "without_points": 83
+          },
+          {
+            "season": "17/18",
+            "team": "Real Madrid",
+            "points_added": 9,
+            "actual_position": 3,
+            "actual_points": 76,
+            "without_position": 4,
+            "without_points": 67
+          }
+        ]
+      },
+      {
+        "query": "james rodriguez",
+        "name": "James Rodríguez",
+        "goals": 28,
+        "assists": 27,
+        "points_added": 12,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Real Madrid",
+            "points_added": 5,
+            "actual_position": 2,
+            "actual_points": 92,
+            "without_position": 2,
+            "without_points": 87
+          },
+          {
+            "season": "15/16",
+            "team": "Real Madrid",
+            "points_added": 3,
+            "actual_position": 2,
+            "actual_points": 90,
+            "without_position": 3,
+            "without_points": 87
+          },
+          {
+            "season": "16/17",
+            "team": "Real Madrid",
+            "points_added": 4,
+            "actual_position": 1,
+            "actual_points": 93,
+            "without_position": 2,
+            "without_points": 89
+          }
+        ]
+      },
+      {
+        "query": "aduriz",
+        "name": "Aduriz",
+        "goals": 63,
+        "assists": 12,
+        "points_added": 64,
+        "seasons": [
+          {
+            "season": "14/15",
+            "team": "Athletic Club",
+            "points_added": 20,
+            "actual_position": 7,
+            "actual_points": 55,
+            "without_position": 15,
+            "without_points": 35
+          },
+          {
+            "season": "15/16",
+            "team": "Athletic Club",
+            "points_added": 17,
+            "actual_position": 5,
+            "actual_points": 62,
+            "without_position": 9,
+            "without_points": 45
+          },
+          {
+            "season": "16/17",
+            "team": "Athletic Club",
+            "points_added": 19,
+            "actual_position": 7,
+            "actual_points": 63,
+            "without_position": 13,
+            "without_points": 44
+          },
+          {
+            "season": "17/18",
+            "team": "Athletic Club",
+            "points_added": 8,
+            "actual_position": 16,
+            "actual_points": 43,
+            "without_position": 17,
+            "without_points": 35
+          }
+        ]
+      }
+    ]
+  },
+  "career": {
+    "scope": "Elite clubs and country, to July 2026. Inter Miami and Al-Nassr excluded. Assists are recorded per team, not per competition.",
+    "assist_weight": 0.75,
+    "players": {
+      "messi": {
+        "name": "Lionel Messi",
+        "totals": {
+          "goals": 829,
+          "assists": 369,
+          "ga": 1198,
+          "club_goals": 704,
+          "country_goals": 125,
+          "club_assists": 304,
+          "country_assists": 65
+        },
+        "goals_by_competition": [
+          {
+            "competition": "La Liga",
+            "goals": 474
+          },
+          {
+            "competition": "Continental",
+            "goals": 129
+          },
+          {
+            "competition": "National Cup",
+            "goals": 56
+          },
+          {
+            "competition": "Friendly",
+            "goals": 54
+          },
+          {
+            "competition": "WC Qualifier",
+            "goals": 36
+          },
+          {
+            "competition": "Other",
+            "goals": 23
+          },
+          {
+            "competition": "Ligue 1",
+            "goals": 22
+          },
+          {
+            "competition": "World Cup",
+            "goals": 21
+          },
+          {
+            "competition": "Copa America",
+            "goals": 14
+          }
+        ],
+        "by_team": [
+          {
+            "team": "Barcelona",
+            "scope": "club",
+            "goals": 672,
+            "assists": 269
+          },
+          {
+            "team": "Argentina",
+            "scope": "country",
+            "goals": 125,
+            "assists": 65
+          },
+          {
+            "team": "Paris Saint-Germain",
+            "scope": "club",
+            "goals": 32,
+            "assists": 35
+          }
+        ],
+        "decisiveness": {
+          "club_goals": 338.3,
+          "country_goals": 53.5,
+          "goals": 391.8,
+          "assists": 133.2,
+          "combined": 525.0,
+          "combined_ci95": [
+            515.4,
+            534.3
+          ],
+          "assist_leverage": 1.021,
+          "assists_with_real_scoreline": 176,
+          "assists_total": 369
+        },
+        "international_by_tournament": [
+          {
+            "competition": "World Cup",
+            "goals": 21,
+            "decisiveness": 22.4
+          },
+          {
+            "competition": "WC Qualifier",
+            "goals": 36,
+            "decisiveness": 16.7
+          },
+          {
+            "competition": "Copa America",
+            "goals": 14,
+            "decisiveness": 8.1
+          },
+          {
+            "competition": "Friendly",
+            "goals": 54,
+            "decisiveness": 6.2
+          }
+        ],
+        "international_penalties": 25
+      },
+      "ronaldo": {
+        "name": "Cristiano Ronaldo",
+        "totals": {
+          "goals": 847,
+          "assists": 267,
+          "ga": 1114,
+          "club_goals": 701,
+          "country_goals": 146,
+          "club_assists": 225,
+          "country_assists": 42
+        },
+        "goals_by_competition": [
+          {
+            "competition": "La Liga",
+            "goals": 311
+          },
+          {
+            "competition": "Continental",
+            "goals": 143
+          },
+          {
+            "competition": "Premier League",
+            "goals": 103
+          },
+          {
+            "competition": "Serie A",
+            "goals": 81
+          },
+          {
+            "competition": "Euro Qualifier",
+            "goals": 41
+          },
+          {
+            "competition": "National Cup",
+            "goals": 41
+          },
+          {
+            "competition": "WC Qualifier",
+            "goals": 41
+          },
+          {
+            "competition": "Friendly",
+            "goals": 22
+          },
+          {
+            "competition": "Other",
+            "goals": 15
+          },
+          {
+            "competition": "UEFA Nations League",
+            "goals": 15
+          },
+          {
+            "competition": "European Championship",
+            "goals": 14
+          },
+          {
+            "competition": "World Cup",
+            "goals": 11
+          },
+          {
+            "competition": "League Cup",
+            "goals": 4
+          },
+          {
+            "competition": "Primeira Liga",
+            "goals": 3
+          },
+          {
+            "competition": "Confederations Cup",
+            "goals": 2
+          }
+        ],
+        "by_team": [
+          {
+            "team": "Real Madrid",
+            "scope": "club",
+            "goals": 450,
+            "assists": 131
+          },
+          {
+            "team": "Portugal",
+            "scope": "country",
+            "goals": 146,
+            "assists": 42
+          },
+          {
+            "team": "Manchester United",
+            "scope": "club",
+            "goals": 145,
+            "assists": 67
+          },
+          {
+            "team": "Juventus",
+            "scope": "club",
+            "goals": 101,
+            "assists": 21
+          },
+          {
+            "team": "Sporting CP",
+            "scope": "club",
+            "goals": 5,
+            "assists": 6
+          }
+        ],
+        "decisiveness": {
+          "club_goals": 339.9,
+          "country_goals": 70.0,
+          "goals": 410.0,
+          "assists": 104.7,
+          "combined": 514.6,
+          "combined_ci95": [
+            502.3,
+            526.5
+          ],
+          "assist_leverage": 1.08,
+          "assists_with_real_scoreline": 59,
+          "assists_total": 267
+        },
+        "international_by_tournament": [
+          {
+            "competition": "WC Qualifier",
+            "goals": 41,
+            "decisiveness": 20.1
+          },
+          {
+            "competition": "Euro Qualifier",
+            "goals": 41,
+            "decisiveness": 14.8
+          },
+          {
+            "competition": "European Championship",
+            "goals": 14,
+            "decisiveness": 13.6
+          },
+          {
+            "competition": "UEFA Nations League",
+            "goals": 15,
+            "decisiveness": 9.8
+          },
+          {
+            "competition": "World Cup",
+            "goals": 11,
+            "decisiveness": 7.1
+          },
+          {
+            "competition": "Friendly",
+            "goals": 22,
+            "decisiveness": 3.4
+          },
+          {
+            "competition": "Confederations Cup",
+            "goals": 2,
+            "decisiveness": 1.1
+          }
+        ],
+        "international_penalties": 22
+      }
+    },
+    "combined_ci95_overlap": true
+  },
+  "window_2014_18": {
+    "seasons": [
+      "14/15",
+      "15/16",
+      "16/17",
+      "17/18"
+    ],
+    "method": "combined_swing: every goal valued by the league-points swing of its scoreline x competition/stage x opponent x penalty discount, plus assists at 0.75x. Title counterfactuals remove the player's contributions and re-rank the league or re-run each Champions League tie.",
+    "players": {
+      "messi": {
+        "name": "Lionel Messi",
+        "combined_swing": 119.1,
+        "laliga_titles": {
+          "won": 3,
+          "lost_without": 3
+        },
+        "ucl_titles": {
+          "won": 1,
+          "lost_without": 0,
+          "to_penalties_without": 0
+        },
+        "ucl_counterfactual": [
+          {
+            "season": "14/15",
+            "actual": "won",
+            "without": "same (won)"
+          },
+          {
+            "season": "15/16",
+            "actual": "out Quarterfinals",
+            "without": "same (out Quarterfinals)"
+          },
+          {
+            "season": "16/17",
+            "actual": "out Quarterfinals",
+            "without": "out in Round of 16"
+          },
+          {
+            "season": "17/18",
+            "actual": "out Quarterfinals",
+            "without": "out in Round of 16 (to pens)"
+          }
+        ]
+      },
+      "ronaldo": {
+        "name": "Cristiano Ronaldo",
+        "combined_swing": 123.1,
+        "laliga_titles": {
+          "won": 1,
+          "lost_without": 1
+        },
+        "ucl_titles": {
+          "won": 3,
+          "lost_without": 2,
+          "to_penalties_without": 1
+        },
+        "ucl_counterfactual": [
+          {
+            "season": "14/15",
+            "actual": "out Semifinals",
+            "without": "out in Round of 16"
+          },
+          {
+            "season": "15/16",
+            "actual": "won",
+            "without": "out in Quarterfinals"
+          },
+          {
+            "season": "16/17",
+            "actual": "won",
+            "without": "out in Quarterfinals"
+          },
+          {
+            "season": "17/18",
+            "actual": "won",
+            "without": "out in Round of 16 (to pens)"
+          }
+        ]
+      }
+    }
+  },
+  "sources": [
+    "Understat (shot data via douglasbc/scraping-understat-dataset)",
+    "StatsBomb open data",
+    "Wikipedia",
+    "azminewasi/Lionel-Messi-Club-Goals, azminewasi/Cristiano-Ronaldo-Club-Goals",
+    "footballcsv/cache.footballdata (CC0)",
+    "footballcsv/europe-champions-league, openfootball/champions-league (CC0)"
+  ]
+}

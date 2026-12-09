@@ -1,4 +1,4 @@
-"""Messi vs Ronaldo shot-level impact toolkit (Understat, La Liga 2014/15-2017/18)."""
+"""Player Impact Engine: realised goal and assist impact, no xG (Messi and Ronaldo as the case study)."""
 from . import winprob, schema, leverage, metrics, creation, baseline  # noqa: F401
 
 __all__ = ["winprob", "schema", "leverage", "metrics", "creation", "baseline"]

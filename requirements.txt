@@ -1,5 +1,6 @@
-pandas>=2.0
-numpy>=1.24
-understatapi>=0.5      # network ingestion only; analysis core needs just pandas+numpy
-pytest>=7.0            # to run the test suite
-matplotlib>=3.7        # static plots for the README (dataviz)
+# Exact versions the test suite passes with (Python 3.12 and 3.13).
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2     # README plots
+pytest==9.2.0          # test suite
+understatapi==0.7.1    # only for the live-Understat modules (mri.ingest, mri.run, mri.decisive)

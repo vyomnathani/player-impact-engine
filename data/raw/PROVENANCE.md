@@ -76,3 +76,13 @@ sourced numbers and this table records the (small) gaps.
   group/knockout, and Ronaldo's 2003–09 Manchester United. These assists are imputed by resampling
   each player's own real per-assist distribution; the combined score carries a 95% bootstrap CI to
   quantify that uncertainty (Messi [515.4, 534.3], Ronaldo [502.3, 526.5]).
+
+### `league_standings.csv` (big-five final points, 2014/15–2017/18; opponent weighting)
+- **Source:** footballcsv/cache.footballdata (CC0), a mirror of football-data.co.uk match results.
+  Points are summed from every match by `scripts/build_league_standings.py`; team names are
+  mapped to the spelling the engine uses. Rebuilt 2026-12-09.
+- Replaces an earlier Understat-derived version. All 20 league-seasons agree point for point
+  except Serie A 2016/17, where the CC0 results include the awarded 3-0 for Pescara over
+  Sassuolo (Pescara 18, Sassuolo 46, as in the official table; the Understat version had the
+  on-pitch 2-1, giving 15 and 49). No engine output changes: neither club meets Messi or
+  Ronaldo in the data that uses these positions.
