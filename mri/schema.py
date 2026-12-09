@@ -10,11 +10,6 @@ Understat raw shot fields (verified against the public schema):
   result      in {Goal, MissedShots, SavedShot, BlockedShot, ShotOnPost, OwnGoal}
   situation   in {OpenPlay, FromCorner, SetPiece, Penalty, DirectFreekick}
   h_a         in {h, a}  (whether the shooter's team was home or away)
-
-Understat raw player-season aggregate fields:
-    id, player_name, games, time, goals, xG, assists, xA, shots, key_passes,
-    yellow_cards, red_cards, position, team_title/team, npg, npxG, xGChain,
-    xGBuildup, season
 """
 from __future__ import annotations
 
@@ -80,30 +75,3 @@ def normalize_shots(raw_shots: list[dict], league: str | None = None) -> pd.Data
         })
     df = pd.DataFrame(rows, columns=SHOT_COLS)
     return df
-
-
-def normalize_player_seasons(raw: list[dict], league: str | None = None) -> pd.DataFrame:
-    """Raw Understat player-season aggregates -> tidy DataFrame."""
-    rows = []
-    for p in raw:
-        rows.append({
-            "player_id": str(p.get("id")) if p.get("id") is not None else None,
-            "player": p.get("player_name"),
-            "season": str(p.get("season")) if p.get("season") is not None else None,
-            "team": p.get("team_title") or p.get("team"),
-            "position": p.get("position", ""),
-            "games": _to_int(p.get("games")),
-            "minutes": _to_float(p.get("time")),
-            "goals": _to_int(p.get("goals")),
-            "npg": _to_int(p.get("npg")),
-            "xg": _to_float(p.get("xG")),
-            "npxg": _to_float(p.get("npxG")),
-            "assists": _to_int(p.get("assists")),
-            "xa": _to_float(p.get("xA")),
-            "shots": _to_int(p.get("shots")),
-            "key_passes": _to_int(p.get("key_passes")),
-            "xgchain": _to_float(p.get("xGChain")),
-            "xgbuildup": _to_float(p.get("xGBuildup")),
-            "league": league,
-        })
-    return pd.DataFrame(rows)

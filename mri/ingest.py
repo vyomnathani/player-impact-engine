@@ -4,7 +4,7 @@ Data ingestion from Understat (the ONLY part that touches the network).
 Run this locally where you have internet. Everything is cached to disk as JSON
 so Understat is hit once; re-runs read the cache. The analysis modules never
 import this -- they consume the tidy frames from schema.py -- so the whole
-analytical core is testable offline (see tests/ and selftest.py).
+analytical core is testable offline (see tests/).
 
 Dependencies: understatapi (`pip install understatapi`), pandas.
 
@@ -124,15 +124,6 @@ def team_results(team: str, season: str) -> list[dict]:
     return out
 
 
-def player_match_data(player_id: str) -> list[dict]:
-    """Every match the player appeared in (all seasons/competitions), with minutes
-    (`time`). Used to split a team's matches into played-vs-missed for WOWY."""
-    def fetch():
-        with _client() as c:
-            return c.player(player=player_id).get_match_data()
-    return _cached(CACHE / f"playermatches_{player_id}.json", fetch)
-
-
 def league_team_data(season: str, league: str = LA_LIGA) -> dict:
     """Every team's per-match history for a league-season (incl. npxG / npxGA),
     used to rate each team's attack & defence for opponent adjustment."""
@@ -149,12 +140,6 @@ def player_shots_df(player_id: str, league: str = LA_LIGA, seasons=tuple(SEASONS
     if seasons:
         df = df[df["season"].isin(set(seasons))]
     return df.reset_index(drop=True)
-
-
-def league_attacker_seasons_df(seasons=tuple(SEASONS), league: str = LA_LIGA) -> pd.DataFrame:
-    frames = [schema.normalize_player_seasons(league_players(s, league), league=league)
-              for s in seasons]
-    return pd.concat(frames, ignore_index=True)
 
 
 def team_shots_df(team: str, seasons=tuple(SEASONS), league: str = LA_LIGA) -> pd.DataFrame:

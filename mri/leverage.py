@@ -21,7 +21,7 @@ from . import winprob
 def reconstruct_goal_events(match_shots: pd.DataFrame) -> list[dict]:
     """Replay one match's goals in minute order and tag each with the game state
     immediately before it. The single source of truth for both scorer credit
-    (leverage) and assister credit (points_added.creation_points).
+    (leverage) and assister credit (career assist scorelines).
 
     Each event carries the pre-goal margin FROM THE SCORING SIDE'S PERSPECTIVE
     (so it is directly the margin the scorer/assister faced), plus who scored,
@@ -106,15 +106,3 @@ def score_goals(pre_goal_records: list[dict], **wp_kwargs) -> pd.DataFrame:
     return df
 
 
-def leverage_summary(scored: pd.DataFrame) -> dict:
-    if scored.empty:
-        return {"goals": 0, "total_wpa": 0.0, "wpa_per_goal": float("nan"),
-                "total_xpts_added": 0.0, "garbage_goals": 0, "clutch_goals": 0}
-    return {
-        "goals": int(len(scored)),
-        "total_wpa": float(scored["wpa"].sum()),
-        "wpa_per_goal": float(scored["wpa"].mean()),
-        "total_xpts_added": float(scored["xpts_added"].sum()),
-        "garbage_goals": int(scored["garbage_time"].sum()),
-        "clutch_goals": int(scored["clutch"].sum()),
-    }

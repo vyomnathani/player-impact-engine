@@ -30,7 +30,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-pytest -q                                   # 149 tests, offline
+pytest -q                                   # 131 tests, offline
 python -m mri.compare "messi" "ronaldo"     # any two La Liga players, 2014/15-2017/18
 python -m mri.compare "griezmann" "bale"
 python -m mri.career                        # career decisiveness, goals + assists, with CI
@@ -40,8 +40,8 @@ python -c "from mri import plots; plots.generate_all()"   # regenerate the chart
 python scripts/export_site_data.py          # write exports/site_data.json
 ```
 
-Everything above runs without network access. `mri.decisive` and `mri.run` are older entry points
-that fetch live data from Understat. Understat has been refusing these requests, so expect them
+Everything above runs without network access. `python -m mri.decisive` is an older entry point
+that fetches live data from Understat. Understat has been refusing these requests, so expect it
 to fail unless you already have a `data/cache/`. `mri.compare` produces the same 2014–18 results
 offline.
 
@@ -244,7 +244,6 @@ Shot and event data: Understat and StatsBomb.
 ```text
 mri/            engine (compare, laliga, career, career_totals, decisive, cl_results, ...)
 tests/          pytest suite (offline)
-selftest.py     dependency-light checks of the analytical core
 scripts/        export_site_data.py, build_league_standings.py
 exports/        site_data.json for the portfolio site
 data/raw/       committed input data (see Data and attribution)

@@ -7,8 +7,8 @@ the repo is put together and what to watch out for.
 
 - Branch `main`. The complete-career work (goals and assists, international rounds and
   penalties, real-scoreline assist valuation, plots) is merged.
-- Tests: `pytest -q` (149 tests) and `python selftest.py` (103 checks). Both run offline.
-- CI: `.github/workflows/tests.yml` runs both on Python 3.12 and 3.13, then checks that
+- Tests: `pytest -q` (131 tests), offline.
+- CI: `.github/workflows/tests.yml` runs them on Python 3.12 and 3.13, then checks that
   `exports/site_data.json` is current and that `mri.compare` runs.
 - Dependencies are pinned in `requirements.txt`. pandas 3.x needs Python 3.11 or newer.
 - Code is MIT licensed. Data keeps its source terms (README, "Data and attribution").
@@ -18,7 +18,7 @@ the repo is put together and what to watch out for.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q && python selftest.py
+pytest -q
 python -m mri.compare "messi" "ronaldo"     # any two La Liga players, offline
 python -m mri.career                        # career decisiveness with 95% CI
 python -m mri.career_totals
@@ -38,9 +38,8 @@ python scripts/export_site_data.py          # regenerate exports/site_data.json
   discount, assist weight 0.75) and the 2014–18 swing. Its `main()` fetches live Understat.
 - `cl_results.py`: Champions League results parsing and knockout/group counterfactuals.
 - `plots.py`: the charts in `reports/`.
-- `winprob.py`, `leverage.py`, `points_added.py`, `opponent_strength.py`, `wowy.py`: analytical
-  core, pure functions, tested.
-- `metrics.py`, `creation.py`, `baseline.py`, `run.py`: the original xG-era shot study.
+- `winprob.py`, `leverage.py`: analytical core (scoreline value, goal-event replay), pure
+  functions, tested.
 - `schema.py`, `ingest.py`: Understat normalisation, and the only network code (cache + retry).
 
 ## Scripts
