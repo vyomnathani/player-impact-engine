@@ -1,5 +1,7 @@
 # Player Impact Engine
 
+[![tests](https://github.com/vyomnathani/player-impact-engine/actions/workflows/tests.yml/badge.svg)](https://github.com/vyomnathani/player-impact-engine/actions/workflows/tests.yml)
+
 A Python engine that measures how much a footballer's goals and assists changed results, without
 using xG. Each goal is valued by the league points its scoreline was worth to the team, weighted by
 competition, stage, opponent strength and whether it was a penalty. Removing a player's goals and
@@ -22,7 +24,7 @@ career data is in [`data/raw/PROVENANCE.md`](data/raw/PROVENANCE.md).
 Needs Python 3.11 or newer. CI runs on 3.12 and 3.13.
 
 ```bash
-git clone https://github.com/<your-account>/player-impact-engine.git
+git clone https://github.com/vyomnathani/player-impact-engine.git
 cd player-impact-engine
 python3 -m venv .venv
 source .venv/bin/activate
