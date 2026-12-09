@@ -10,6 +10,3 @@ __pycache__/
 data/cache/
 data/out/
 data/raw/understat_leagues/
-
-# AI-agent planning notes (kept local)
-docs/superpowers/

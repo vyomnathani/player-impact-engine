@@ -8,7 +8,6 @@ scoreline reconstruction, the finishing decomposition, the recipient diagnostic
 and the percentile baseline -- all on synthetic data, so it needs no network.
 """
 import sys
-import math
 
 from mri import winprob as wp
 from mri import schema, leverage, metrics, creation, baseline

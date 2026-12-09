@@ -21,7 +21,6 @@ league-scoring factor actually moves the numbers.
 from __future__ import annotations
 
 import csv
-import re
 
 import pandas as pd
 
@@ -70,7 +69,7 @@ def comp_weight(comp: str, matchday) -> float:
 _SEASON_FIX = {"11-Dec": "11/12", "Dec-13": "12/13"}
 
 
-# Clubs excluded from the analysis entirely (per user directive): the late-career
+# Clubs excluded from the analysis entirely: the late-career
 # low-competition spells. Messi's goal log has no Inter Miami rows; Ronaldo's has
 # a partial Al-Nassr 22/23 that is dropped here.
 EXCLUDE_CLUBS = {"Inter Miami CF", "Al-Nassr FC", "Al-Nassr"}

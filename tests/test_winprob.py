@@ -1,5 +1,4 @@
 """pytest suite for the win-probability / leverage model. Run: pytest -q"""
-import math
 import pytest
 
 from mri import winprob as wp

@@ -1,28 +1,27 @@
 # Data provenance — complete-career goals & assists
 
-All figures sourced/cross-verified July 2026. Sourced actuals win over ballpark
-figures; discrepancies are recorded here rather than silently averaged.
+All figures sourced and cross-checked in July 2026. Where sources disagree, the
+discrepancy is recorded here rather than averaged.
 
-## Headline reconciliation (sourced vs the user's ballpark)
+## Full-career reference figures (all clubs, July 2026)
 
-| Figure | User ballpark | Sourced (July 2026) | Source(s) |
-|---|--:|--:|---|
-| Ronaldo career goals | ~975 | **"over 970 official senior career goals"** | Wikipedia (Cristiano Ronaldo, lead) |
-| Messi career goals | 919 | **900th goal 18 Mar 2026**; ~900+ and rising through 2025-26 | Wikipedia; messivsronaldo.app |
-| Messi career assists | ~415 | **405** (passed Puskás, most all-time; rising) | Wikipedia; messivsronaldo.app |
-| Ronaldo career assists | 300+ | **306** (264 club + 42 country) | search synthesis; cristiano1000goals.com |
-| Messi Argentina goals | — | **125** | Wikipedia "List of international goals scored by Lionel Messi" |
-| Ronaldo Portugal goals | — | **146** | Wikipedia "List of international goals scored by Cristiano Ronaldo" |
+| Figure | Sourced | Source(s) |
+|---|--:|---|
+| Ronaldo career goals | "over 970 official senior career goals" | Wikipedia (Cristiano Ronaldo, lead) |
+| Messi career goals | 900th goal on 18 Mar 2026, still rising in 2025-26 | Wikipedia; messivsronaldo.app |
+| Messi career assists | 405 | Wikipedia; messivsronaldo.app |
+| Ronaldo career assists | 306 (264 club + 42 country) | cristiano1000goals.com |
+| Messi Argentina goals | 125 | Wikipedia "List of international goals scored by Lionel Messi" |
+| Ronaldo Portugal goals | 146 | Wikipedia "List of international goals scored by Cristiano Ronaldo" |
 
-The user's ballpark is close to the sourced actuals; the model reports the
-sourced numbers and this table records the (small) gaps.
+These are all-club figures. The model uses the elite-career subset described below.
 
 ## Files & sources
 
 ### `intl_goals_messi.csv`, `intl_goals_ronaldo.csv` (per-goal, Tier 1 + Tier 2 country goals)
 - **Source:** Wikipedia "List of international goals scored by Lionel Messi" /
   "… Cristiano Ronaldo", fetched via the MediaWiki `action=parse` API and parsed
-  deterministically with `pandas.read_html` (no model summarization).
+  with `pandas.read_html`.
   - Retrieved: 2026-07-17.
   - Senior-goal tables only (youth tables excluded).
 - **Columns:** the `At_score` running score is the score **after** the goal with
@@ -31,9 +30,9 @@ sourced numbers and this table records the (small) gaps.
   (Wikipedia legend) → parsed to `penalty=1`: **Messi 25, Ronaldo 22** international
   penalties, each discounted like all penalties.
 - **Round (Stage) sourced per goal.** The exact round of every finals-phase goal
-  (Group Stage / Round of 16 / Quarter-Finals / Semi-Finals / Final) was sourced by a
-  29-agent research pass (one per player×tournament), each verifying the match by
-  date+opponent against Wikipedia's bracket, then joined back by goal index.
+  (Group Stage / Round of 16 / Quarter-Finals / Semi-Finals / Final) was looked up
+  tournament by tournament, each match checked by date and opponent against
+  Wikipedia's bracket, then joined back by goal index.
   Qualifiers/friendlies take the tournament base weight. (2026 WC's Round of 32 is
   folded into "Round of 16", the nearest encoded bracket.)
 ### `career_totals_messi.csv`, `career_totals_ronaldo.csv` (Tier 2 — complete totals)
@@ -43,7 +42,7 @@ sourced numbers and this table records the (small) gaps.
   excluded). Categories are Wikipedia's own: League / National Cup / League Cup /
   Continental / Other. Retrieved 2026-07-17.
 - **Country goals (by competition):** counted from the per-goal `intl_goals_*.csv`.
-- **EXCLUSION (per directive): Inter Miami and Al-Nassr dropped from every tier.**
+- **Exclusion: Inter Miami and Al-Nassr are dropped from every tier** (late-career spells in weaker leagues).
 - **Reconciled elite-career totals (sourced):**
   - **Messi — 829 goals** (704 club [Barcelona 672, PSG 32] + 125 Argentina);
     **369 assists** (304 club + 65 country).

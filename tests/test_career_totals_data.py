@@ -1,6 +1,5 @@
 import glob
 
-import pandas as pd
 import pytest
 
 from mri import career_totals as ct
@@ -8,7 +7,7 @@ from mri import career_totals as ct
 FILES = {"Messi": "data/raw/career_totals_messi.csv",
          "Ronaldo": "data/raw/career_totals_ronaldo.csv"}
 COLS = {"season", "competition", "scope", "team", "apps", "goals", "assists", "source"}
-# Inter Miami & Al-Nassr EXCLUDED (per directive). Elite clubs + country, July 2026:
+# Inter Miami & Al-Nassr excluded. Elite clubs + country, July 2026:
 # Messi 829 goals (704 club + 125 Argentina) / 369 assists; Ronaldo 847 (701 + 146) / 267.
 GOAL_BAND = {"Messi": (815, 845), "Ronaldo": (835, 860)}
 ASSIST_BAND = {"Messi": (355, 385), "Ronaldo": (255, 280)}

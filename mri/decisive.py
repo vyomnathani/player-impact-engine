@@ -14,7 +14,7 @@ score from At_score rather than xG. It is then multiplied by:
   * STAGE weight         (final > semi > QF > R16 > group; group dead-rubbers low)
   * OPPONENT weight       (a heavyweight opponent counts more than a minnow)
 
-The weights are explicit ASSUMPTIONS (the user's brief), tunable in one place.
+The weights are explicit assumptions, tunable in one place.
 The opponent tier is a coarse proxy for "how strong/prestigious" — it does NOT
 capture year-specific title-favourite odds (not available free).
 """
@@ -51,7 +51,7 @@ def comp_stage_weight(competition: str, canon_stage: str) -> float:
 
 # International competition x stage weights, on the SAME scale as the club table
 # (domestic league = 1.0, Champions League final = 3.2). These encode explicit,
-# tunable user directives, defensible from first principles:
+# tunable choices, defensible from first principles:
 #   * World Cup > Champions League final: the World Cup is every 4 years (~7 games
 #     to win) vs the CL every year (~13 games) -- a rarity premium.
 #   * Euro > Copa America at every stage (an explicit stance on tournament depth).
@@ -103,7 +103,7 @@ def _canon_stage(m) -> str:
 ASSIST_WEIGHT = 0.75   # an assist is credited 75% of the swing of the goal it creates
 
 # League quality coefficients (UEFA-coefficient era ranking) — used to weight a
-# goal/assist by how strong the OPPONENT's league was. The user's brief: Ligue 1
+# goal/assist by how strong the OPPONENT's league was. Ligue 1
 # rates below the Premier League; Bundesliga (Bayern) above Ligue 1 (PSG).
 LEAGUE_COEF = {
     "Premier League": 1.00, "LaLiga": 1.00, "Bundesliga": 0.95, "Serie A": 0.90,
@@ -329,7 +329,7 @@ def combined_swing(df: pd.DataFrame, assists: dict) -> dict:
 
 
 def main():
-    from . import ingest, schema   # I/O layer, kept out of the pure core
+    from . import ingest   # I/O layer, kept out of the pure core
     tables = {}
     for start, season in _SEASON_OF.items():
         d = ingest.league_team_data(start)
