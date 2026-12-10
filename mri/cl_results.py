@@ -88,7 +88,6 @@ def parse_openfootball(path: str, season: str) -> list[dict]:
             continue
         ft = _parse_score(m.group(3))
         tail = m.group(4)
-        aet = _parse_score(re.search(r"a\.e\.t\.\s*\((\d+-\d+)", tail).group(1)) if "a.e.t." in tail else None
         hs, as_ = ft   # openfootball FT already includes extra time when a.e.t.
         out.append({"season": season, "stage": stage, "home": clean_team(m.group(1)),
                     "away": clean_team(m.group(2)), "hs": hs, "as": as_,

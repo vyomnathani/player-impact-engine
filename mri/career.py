@@ -311,8 +311,8 @@ def main():
                 assists[name] = (s["club_assists"], s["country_assists"])
             except FileNotFoundError:
                 assists[name] = (0, 0)
-        print(f"\nCOMBINED CAREER DECISIVENESS — goals (100% real by scoreline) + assists "
-              f"(0.75x a goal; assists valued by REAL per-assist scoreline data):\n")
+        print("\nCOMBINED CAREER DECISIVENESS — goals (100% real by scoreline) + assists "
+              "(0.75x a goal; assists valued by REAL per-assist scoreline data):\n")
         print(f"  {'':<8}{'goals':>8}{'assists':>9}{'COMBINED':>10}{'95% CI':>18}   assist-leverage")
         for name in dfs:
             ca, qa = assists[name]

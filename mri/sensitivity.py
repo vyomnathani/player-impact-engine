@@ -19,7 +19,6 @@ from __future__ import annotations
 import contextlib
 
 from . import career, career_totals, compare, decisive, laliga
-from . import replacement as rp
 
 PLAYERS = {"Messi": "Lionel Messi", "Ronaldo": "Cristiano Ronaldo"}
 REPLACEMENT_LEVELS = (0.0, 0.10, 0.25, 0.50)
