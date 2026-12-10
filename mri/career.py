@@ -21,6 +21,7 @@ league-scoring factor actually moves the numbers.
 from __future__ import annotations
 
 import csv
+import functools
 
 import pandas as pd
 
@@ -143,6 +144,21 @@ def real_assist_decisiveness(player: str):
         return []
 
 
+@functools.lru_cache(maxsize=1)
+def _laliga_goal_events() -> tuple[dict, ...]:
+    """Every La Liga 2014-18 goal with its pre-goal margin, replayed once from the
+    committed shot data."""
+    from . import laliga, leverage
+    return tuple(e for _, ms in laliga.shots().groupby("match_id")
+                 for e in leverage.reconstruct_goal_events(ms))
+
+
+def open_play_goal_values(player_id: str) -> list[float]:
+    """Scoreline value of each of a player's non-penalty La Liga goals, 2014-18."""
+    return [winprob.points_value(e["pre_margin"]) for e in _laliga_goal_events()
+            if e["scorer_id"] == player_id and not e["is_penalty"] and not e["is_owngoal"]]
+
+
 def assist_leverage_ratio(query: str, default: float = 1.0) -> float:
     """Measured mean of a player's REAL per-assist scoreline decisiveness divided by
     their mean goal decisiveness — grounding the assist valuation in actual scorelines
@@ -155,12 +171,9 @@ def assist_leverage_ratio(query: str, default: float = 1.0) -> float:
         return default
     # goal-decisiveness baseline from the same committed shot data
     try:
-        from . import laliga, leverage
+        from . import laliga
         pid, _ = laliga.resolve(query)
-        gpv = [winprob.points_value(e["pre_margin"])
-               for _, ms in laliga.shots().groupby("match_id")
-               for e in leverage.reconstruct_goal_events(ms)
-               if e["scorer_id"] == pid and not e["is_penalty"] and not e["is_owngoal"]]
+        gpv = open_play_goal_values(pid)
     except (ImportError, LookupError, FileNotFoundError):
         gpv = []
     if len(gpv) < 10 or _st.mean(gpv) == 0:
@@ -230,11 +243,9 @@ def combined_decisiveness_ci(player: str, club_df: pd.DataFrame, intl_df: pd.Dat
                 "n_real": 0, "goals": round(goals, 1)}
     # goal baseline for the leverage denominator (committed La Liga shots)
     try:
-        from . import laliga, leverage as _lev
+        from . import laliga
         pid, _ = laliga.resolve(player.lower())
-        gpv = [winprob.points_value(e["pre_margin"]) for _, ms in laliga.shots().groupby("match_id")
-               for e in _lev.reconstruct_goal_events(ms)
-               if e["scorer_id"] == pid and not e["is_penalty"] and not e["is_owngoal"]]
+        gpv = open_play_goal_values(pid)
         gmean = _st.mean(gpv)
     except Exception:
         gmean = _st.mean(apv)

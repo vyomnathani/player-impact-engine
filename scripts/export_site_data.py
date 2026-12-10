@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "exports" / "site_data.json"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 # La Liga comparator roster, in display order. Each query is resolved by
 # mri.laliga.resolve against the committed 2014/15-2017/18 shot data.
@@ -44,6 +44,7 @@ def _r1(x: float) -> float:
 
 def laliga_section() -> dict:
     from mri import laliga
+    from mri import replacement as rp
     players = []
     for q in LALIGA_ROSTER:
         r = laliga.report(q)
@@ -53,6 +54,7 @@ def laliga_section() -> dict:
             "goals": r["goals"],
             "assists": r["assists"],
             "points_added": r["points_added"],
+            "points_added_vs_replacement": r["points_added_vs_replacement"],
             "seasons": [
                 {"season": label,
                  "team": s["team"],
@@ -60,7 +62,13 @@ def laliga_section() -> dict:
                  "actual_position": s["actual_position"],
                  "actual_points": s["actual_points"],
                  "without_position": s["cf_position"],
-                 "without_points": s["cf_points"]}
+                 "without_points": s["cf_points"],
+                 "minutes": s["minutes"],
+                 "replacement_ga_per90": s["replacement_ga_per90"],
+                 "replacement_ga": s["replacement_ga"],
+                 "points_added_vs_replacement": s["added_vs_replacement"],
+                 "without_position_vs_replacement": s["cf_position_vs_replacement"],
+                 "without_points_vs_replacement": s["cf_points_vs_replacement"]}
                 for label, s in r["seasons"].items()
             ],
         })
@@ -70,7 +78,15 @@ def laliga_section() -> dict:
         "method": ("Goals and assists from the committed Understat shot data. points_added = "
                    "league points the team would lose if the player's goals and assists in "
                    "each match were removed. without_position re-ranks the table with only "
-                   "that team's points reduced."),
+                   "that team's points reduced. The *_vs_replacement fields instead credit a "
+                   "replacement-level player over the same minutes (expected points; see "
+                   "replacement)."),
+        "replacement": {
+            "quantile": rp.REPLACEMENT_Q,
+            "min_minutes": rp.MIN_MINUTES,
+            "definition": ("Goals + assists per 90 at this quantile among La Liga players in the "
+                           "same position group with at least min_minutes that season."),
+        },
         "players": players,
     }
 
@@ -138,7 +154,10 @@ def window_section(laliga_players: list[dict]) -> dict:
     for pid, meta in CAREER_PLAYERS.items():
         a = compare.all_comps(meta["name"], positions)
         ll = next(p for p in laliga_players if p["name"] == meta["name"])
-        ucl = [{"season": s, "actual": act, "without": wo} for s, (act, wo) in a["ucl"].items()]
+        ucl_p = a["ucl_title_prob_vs_replacement"]
+        ucl = [{"season": s, "actual": act, "without": wo,
+                **({"p_title_vs_replacement": round(ucl_p[s], 4)} if s in ucl_p else {})}
+               for s, (act, wo) in a["ucl"].items()]
         ucl_won = [u for u in ucl if u["actual"] == "won"]
         liga_won = [s for s in ll["seasons"] if s["actual_position"] == 1]
         players[pid] = {
@@ -147,12 +166,15 @@ def window_section(laliga_players: list[dict]) -> dict:
             "laliga_titles": {
                 "won": len(liga_won),
                 "lost_without": sum(1 for s in liga_won if s["without_position"] > 1),
+                "lost_vs_replacement": sum(1 for s in liga_won
+                                           if s["without_position_vs_replacement"] > 1),
             },
             "ucl_titles": {
                 "won": len(ucl_won),
                 "lost_without": sum(1 for u in ucl_won if u["without"].startswith("out")
                                     and "pens" not in u["without"]),
                 "to_penalties_without": sum(1 for u in ucl_won if "pens" in u["without"]),
+                "expected_retained_vs_replacement": round(sum(ucl_p.values()), 2),
             },
             "ucl_counterfactual": ucl,
         }
@@ -166,6 +188,16 @@ def window_section(laliga_players: list[dict]) -> dict:
     }
 
 
+def sensitivity_section() -> dict:
+    from mri import sensitivity
+    return {
+        "method": ("Each weighting choice changed one at a time and the headline numbers "
+                   "recomputed (mri/sensitivity.py)."),
+        "weights": sensitivity.weight_scenarios(),
+        "replacement": sensitivity.replacement_scenarios(),
+    }
+
+
 def build() -> dict:
     laliga = laliga_section()
     return {
@@ -174,8 +206,9 @@ def build() -> dict:
         "laliga_comparator": laliga,
         "career": career_section(),
         "window_2014_18": window_section(laliga["players"]),
+        "sensitivity": sensitivity_section(),
         "sources": [
-            "Understat (shot data via douglasbc/scraping-understat-dataset)",
+            "Understat (shot data via douglasbc/scraping-understat-dataset; league player tables)",
             "StatsBomb open data",
             "Wikipedia",
             "azminewasi/Lionel-Messi-Club-Goals, azminewasi/Cristiano-Ronaldo-Club-Goals",

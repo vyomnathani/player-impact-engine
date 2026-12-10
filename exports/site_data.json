@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "generated_by": "scripts/export_site_data.py",
   "laliga_comparator": {
     "competition": "La Liga",
@@ -9,7 +9,12 @@
       "16/17",
       "17/18"
     ],
-    "method": "Goals and assists from the committed Understat shot data. points_added = league points the team would lose if the player's goals and assists in each match were removed. without_position re-ranks the table with only that team's points reduced.",
+    "method": "Goals and assists from the committed Understat shot data. points_added = league points the team would lose if the player's goals and assists in each match were removed. without_position re-ranks the table with only that team's points reduced. The *_vs_replacement fields instead credit a replacement-level player over the same minutes (expected points; see replacement).",
+    "replacement": {
+      "quantile": 0.25,
+      "min_minutes": 900,
+      "definition": "Goals + assists per 90 at this quantile among La Liga players in the same position group with at least min_minutes that season."
+    },
     "players": [
       {
         "query": "messi",
@@ -17,6 +22,7 @@
         "goals": 140,
         "assists": 55,
         "points_added": 82,
+        "points_added_vs_replacement": 61.1,
         "seasons": [
           {
             "season": "14/15",
@@ -25,7 +31,13 @@
             "actual_position": 1,
             "actual_points": 94,
             "without_position": 4,
-            "without_points": 76
+            "without_points": 76,
+            "minutes": 3374,
+            "replacement_ga_per90": 0.21,
+            "replacement_ga": 7.9,
+            "points_added_vs_replacement": 13.3,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 80.7
           },
           {
             "season": "15/16",
@@ -34,7 +46,13 @@
             "actual_position": 1,
             "actual_points": 91,
             "without_position": 3,
-            "without_points": 75
+            "without_points": 75,
+            "minutes": 2726,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 8.9,
+            "points_added_vs_replacement": 11.2,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 79.8
           },
           {
             "season": "16/17",
@@ -43,7 +61,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 5,
-            "without_points": 66
+            "without_points": 66,
+            "minutes": 2832,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 9.4,
+            "points_added_vs_replacement": 18.6,
+            "without_position_vs_replacement": 4,
+            "without_points_vs_replacement": 71.4
           },
           {
             "season": "17/18",
@@ -52,7 +76,13 @@
             "actual_position": 1,
             "actual_points": 93,
             "without_position": 4,
-            "without_points": 69
+            "without_points": 69,
+            "minutes": 2995,
+            "replacement_ga_per90": 0.265,
+            "replacement_ga": 8.8,
+            "points_added_vs_replacement": 18.0,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 75.0
           }
         ]
       },
@@ -62,6 +92,7 @@
         "goals": 134,
         "assists": 38,
         "points_added": 74,
+        "points_added_vs_replacement": 55.4,
         "seasons": [
           {
             "season": "14/15",
@@ -70,7 +101,13 @@
             "actual_position": 2,
             "actual_points": 92,
             "without_position": 5,
-            "without_points": 73
+            "without_points": 73,
+            "minutes": 3103,
+            "replacement_ga_per90": 0.21,
+            "replacement_ga": 7.2,
+            "points_added_vs_replacement": 16.5,
+            "without_position_vs_replacement": 5,
+            "without_points_vs_replacement": 75.5
           },
           {
             "season": "15/16",
@@ -79,7 +116,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 3,
-            "without_points": 72
+            "without_points": 72,
+            "minutes": 3186,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 10.4,
+            "points_added_vs_replacement": 11.6,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 78.4
           },
           {
             "season": "16/17",
@@ -88,7 +131,13 @@
             "actual_position": 1,
             "actual_points": 93,
             "without_position": 3,
-            "without_points": 75
+            "without_points": 75,
+            "minutes": 2546,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 8.4,
+            "points_added_vs_replacement": 13.4,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 79.6
           },
           {
             "season": "17/18",
@@ -97,7 +146,13 @@
             "actual_position": 3,
             "actual_points": 76,
             "without_position": 7,
-            "without_points": 57
+            "without_points": 57,
+            "minutes": 2304,
+            "replacement_ga_per90": 0.265,
+            "replacement_ga": 6.8,
+            "points_added_vs_replacement": 13.9,
+            "without_position_vs_replacement": 4,
+            "without_points_vs_replacement": 62.1
           }
         ]
       },
@@ -107,6 +162,7 @@
         "goals": 110,
         "assists": 55,
         "points_added": 67,
+        "points_added_vs_replacement": 46.8,
         "seasons": [
           {
             "season": "14/15",
@@ -115,7 +171,13 @@
             "actual_position": 1,
             "actual_points": 94,
             "without_position": 2,
-            "without_points": 83
+            "without_points": 83,
+            "minutes": 2182,
+            "replacement_ga_per90": 0.21,
+            "replacement_ga": 5.1,
+            "points_added_vs_replacement": 8.4,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 85.6
           },
           {
             "season": "15/16",
@@ -124,7 +186,13 @@
             "actual_position": 1,
             "actual_points": 91,
             "without_position": 3,
-            "without_points": 67
+            "without_points": 67,
+            "minutes": 3150,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 10.3,
+            "points_added_vs_replacement": 16.9,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 74.1
           },
           {
             "season": "16/17",
@@ -133,7 +201,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 3,
-            "without_points": 76
+            "without_points": 76,
+            "minutes": 2870,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 9.5,
+            "points_added_vs_replacement": 8.4,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 81.6
           },
           {
             "season": "17/18",
@@ -142,7 +216,13 @@
             "actual_position": 1,
             "actual_points": 93,
             "without_position": 3,
-            "without_points": 75
+            "without_points": 75,
+            "minutes": 2902,
+            "replacement_ga_per90": 0.265,
+            "replacement_ga": 8.6,
+            "points_added_vs_replacement": 13.1,
+            "without_position_vs_replacement": 1,
+            "without_points_vs_replacement": 79.9
           }
         ]
       },
@@ -152,6 +232,7 @@
         "goals": 59,
         "assists": 30,
         "points_added": 27,
+        "points_added_vs_replacement": 17.3,
         "seasons": [
           {
             "season": "14/15",
@@ -160,7 +241,13 @@
             "actual_position": 1,
             "actual_points": 94,
             "without_position": 2,
-            "without_points": 86
+            "without_points": 86,
+            "minutes": 2573,
+            "replacement_ga_per90": 0.21,
+            "replacement_ga": 6.0,
+            "points_added_vs_replacement": 5.8,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 88.2
           },
           {
             "season": "15/16",
@@ -169,7 +256,13 @@
             "actual_position": 1,
             "actual_points": 91,
             "without_position": 3,
-            "without_points": 81
+            "without_points": 81,
+            "minutes": 3058,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 10.0,
+            "points_added_vs_replacement": 6.0,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 85.0
           },
           {
             "season": "16/17",
@@ -178,7 +271,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 2,
-            "without_points": 81
+            "without_points": 81,
+            "minutes": 2652,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 8.8,
+            "points_added_vs_replacement": 5.4,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 84.6
           }
         ]
       },
@@ -188,6 +287,7 @@
         "goals": 55,
         "assists": 32,
         "points_added": 31,
+        "points_added_vs_replacement": 18.4,
         "seasons": [
           {
             "season": "14/15",
@@ -196,7 +296,13 @@
             "actual_position": 2,
             "actual_points": 92,
             "without_position": 2,
-            "without_points": 88
+            "without_points": 88,
+            "minutes": 2325,
+            "replacement_ga_per90": 0.21,
+            "replacement_ga": 5.4,
+            "points_added_vs_replacement": 2.5,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 89.5
           },
           {
             "season": "15/16",
@@ -205,7 +311,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 3,
-            "without_points": 76
+            "without_points": 76,
+            "minutes": 2001,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 6.5,
+            "points_added_vs_replacement": 10.5,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 79.5
           },
           {
             "season": "16/17",
@@ -214,7 +326,13 @@
             "actual_position": 1,
             "actual_points": 93,
             "without_position": 2,
-            "without_points": 86
+            "without_points": 86,
+            "minutes": 1927,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 6.4,
+            "points_added_vs_replacement": 3.8,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 89.2
           },
           {
             "season": "17/18",
@@ -223,7 +341,13 @@
             "actual_position": 3,
             "actual_points": 76,
             "without_position": 4,
-            "without_points": 70
+            "without_points": 70,
+            "minutes": 2166,
+            "replacement_ga_per90": 0.265,
+            "replacement_ga": 6.4,
+            "points_added_vs_replacement": 1.6,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 74.4
           }
         ]
       },
@@ -233,6 +357,7 @@
         "goals": 55,
         "assists": 23,
         "points_added": 27,
+        "points_added_vs_replacement": 17.3,
         "seasons": [
           {
             "season": "14/15",
@@ -241,7 +366,13 @@
             "actual_position": 2,
             "actual_points": 92,
             "without_position": 2,
-            "without_points": 82
+            "without_points": 82,
+            "minutes": 2585,
+            "replacement_ga_per90": 0.21,
+            "replacement_ga": 6.0,
+            "points_added_vs_replacement": 7.8,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 84.2
           },
           {
             "season": "15/16",
@@ -250,7 +381,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 3,
-            "without_points": 82
+            "without_points": 82,
+            "minutes": 1743,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 5.7,
+            "points_added_vs_replacement": 5.4,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 84.6
           },
           {
             "season": "16/17",
@@ -259,7 +396,13 @@
             "actual_position": 1,
             "actual_points": 93,
             "without_position": 2,
-            "without_points": 90
+            "without_points": 90,
+            "minutes": 1428,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 4.7,
+            "points_added_vs_replacement": 1.1,
+            "without_position_vs_replacement": 1,
+            "without_points_vs_replacement": 91.9
           },
           {
             "season": "17/18",
@@ -268,7 +411,13 @@
             "actual_position": 3,
             "actual_points": 76,
             "without_position": 4,
-            "without_points": 70
+            "without_points": 70,
+            "minutes": 1803,
+            "replacement_ga_per90": 0.265,
+            "replacement_ga": 5.3,
+            "points_added_vs_replacement": 3.0,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 73.0
           }
         ]
       },
@@ -278,6 +427,7 @@
         "goals": 79,
         "assists": 23,
         "points_added": 67,
+        "points_added_vs_replacement": 41.3,
         "seasons": [
           {
             "season": "14/15",
@@ -286,7 +436,13 @@
             "actual_position": 3,
             "actual_points": 78,
             "without_position": 5,
-            "without_points": 64
+            "without_points": 64,
+            "minutes": 2490,
+            "replacement_ga_per90": 0.21,
+            "replacement_ga": 5.8,
+            "points_added_vs_replacement": 9.6,
+            "without_position_vs_replacement": 5,
+            "without_points_vs_replacement": 68.4
           },
           {
             "season": "15/16",
@@ -295,7 +451,13 @@
             "actual_position": 3,
             "actual_points": 88,
             "without_position": 3,
-            "without_points": 70
+            "without_points": 70,
+            "minutes": 3066,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 10.0,
+            "points_added_vs_replacement": 10.5,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 77.5
           },
           {
             "season": "16/17",
@@ -304,7 +466,13 @@
             "actual_position": 3,
             "actual_points": 78,
             "without_position": 6,
-            "without_points": 63
+            "without_points": 63,
+            "minutes": 3072,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 10.2,
+            "points_added_vs_replacement": 7.6,
+            "without_position_vs_replacement": 4,
+            "without_points_vs_replacement": 70.4
           },
           {
             "season": "17/18",
@@ -313,7 +481,13 @@
             "actual_position": 2,
             "actual_points": 79,
             "without_position": 6,
-            "without_points": 59
+            "without_points": 59,
+            "minutes": 2532,
+            "replacement_ga_per90": 0.265,
+            "replacement_ga": 7.5,
+            "points_added_vs_replacement": 13.7,
+            "without_position_vs_replacement": 4,
+            "without_points_vs_replacement": 65.3
           }
         ]
       },
@@ -323,6 +497,7 @@
         "goals": 2,
         "assists": 8,
         "points_added": 3,
+        "points_added_vs_replacement": 1.1,
         "seasons": [
           {
             "season": "14/15",
@@ -331,7 +506,13 @@
             "actual_position": 1,
             "actual_points": 94,
             "without_position": 1,
-            "without_points": 94
+            "without_points": 94,
+            "minutes": 1592,
+            "replacement_ga_per90": 0.072,
+            "replacement_ga": 1.3,
+            "points_added_vs_replacement": -0.4,
+            "without_position_vs_replacement": 1,
+            "without_points_vs_replacement": 94.4
           },
           {
             "season": "15/16",
@@ -340,7 +521,13 @@
             "actual_position": 1,
             "actual_points": 91,
             "without_position": 1,
-            "without_points": 91
+            "without_points": 91,
+            "minutes": 2248,
+            "replacement_ga_per90": 0.069,
+            "replacement_ga": 1.7,
+            "points_added_vs_replacement": -0.5,
+            "without_position_vs_replacement": 1,
+            "without_points_vs_replacement": 91.5
           },
           {
             "season": "16/17",
@@ -349,7 +536,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 2,
-            "without_points": 89
+            "without_points": 89,
+            "minutes": 1326,
+            "replacement_ga_per90": 0.078,
+            "replacement_ga": 1.2,
+            "points_added_vs_replacement": 0.6,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 89.4
           },
           {
             "season": "17/18",
@@ -358,7 +551,13 @@
             "actual_position": 1,
             "actual_points": 93,
             "without_position": 1,
-            "without_points": 91
+            "without_points": 91,
+            "minutes": 1853,
+            "replacement_ga_per90": 0.053,
+            "replacement_ga": 1.1,
+            "points_added_vs_replacement": 1.4,
+            "without_position_vs_replacement": 1,
+            "without_points_vs_replacement": 91.6
           }
         ]
       },
@@ -368,6 +567,7 @@
         "goals": 5,
         "assists": 15,
         "points_added": 6,
+        "points_added_vs_replacement": 3.5,
         "seasons": [
           {
             "season": "14/15",
@@ -376,7 +576,13 @@
             "actual_position": 2,
             "actual_points": 92,
             "without_position": 2,
-            "without_points": 92
+            "without_points": 92,
+            "minutes": 1310,
+            "replacement_ga_per90": 0.072,
+            "replacement_ga": 1.0,
+            "points_added_vs_replacement": -0.2,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 92.2
           },
           {
             "season": "15/16",
@@ -385,7 +591,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 2,
-            "without_points": 88
+            "without_points": 88,
+            "minutes": 2631,
+            "replacement_ga_per90": 0.069,
+            "replacement_ga": 2.0,
+            "points_added_vs_replacement": 1.1,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 88.9
           },
           {
             "season": "16/17",
@@ -394,7 +606,13 @@
             "actual_position": 1,
             "actual_points": 93,
             "without_position": 1,
-            "without_points": 92
+            "without_points": 92,
+            "minutes": 1898,
+            "replacement_ga_per90": 0.078,
+            "replacement_ga": 1.6,
+            "points_added_vs_replacement": 0.4,
+            "without_position_vs_replacement": 1,
+            "without_points_vs_replacement": 92.6
           },
           {
             "season": "17/18",
@@ -403,7 +621,13 @@
             "actual_position": 3,
             "actual_points": 76,
             "without_position": 3,
-            "without_points": 73
+            "without_points": 73,
+            "minutes": 1979,
+            "replacement_ga_per90": 0.053,
+            "replacement_ga": 1.2,
+            "points_added_vs_replacement": 2.2,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 73.8
           }
         ]
       },
@@ -413,6 +637,7 @@
         "goals": 24,
         "assists": 31,
         "points_added": 30,
+        "points_added_vs_replacement": 20.0,
         "seasons": [
           {
             "season": "14/15",
@@ -421,7 +646,13 @@
             "actual_position": 2,
             "actual_points": 92,
             "without_position": 2,
-            "without_points": 87
+            "without_points": 87,
+            "minutes": 2348,
+            "replacement_ga_per90": 0.072,
+            "replacement_ga": 1.9,
+            "points_added_vs_replacement": 4.5,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 87.5
           },
           {
             "season": "15/16",
@@ -430,7 +661,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 3,
-            "without_points": 84
+            "without_points": 84,
+            "minutes": 1831,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 6.0,
+            "points_added_vs_replacement": 3.0,
+            "without_position_vs_replacement": 3,
+            "without_points_vs_replacement": 87.0
           },
           {
             "season": "16/17",
@@ -439,7 +676,13 @@
             "actual_position": 1,
             "actual_points": 93,
             "without_position": 2,
-            "without_points": 83
+            "without_points": 83,
+            "minutes": 1638,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 5.4,
+            "points_added_vs_replacement": 7.1,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 85.9
           },
           {
             "season": "17/18",
@@ -448,7 +691,13 @@
             "actual_position": 3,
             "actual_points": 76,
             "without_position": 4,
-            "without_points": 67
+            "without_points": 67,
+            "minutes": 1781,
+            "replacement_ga_per90": 0.265,
+            "replacement_ga": 5.2,
+            "points_added_vs_replacement": 5.4,
+            "without_position_vs_replacement": 4,
+            "without_points_vs_replacement": 70.6
           }
         ]
       },
@@ -458,6 +707,7 @@
         "goals": 28,
         "assists": 27,
         "points_added": 12,
+        "points_added_vs_replacement": 7.1,
         "seasons": [
           {
             "season": "14/15",
@@ -466,7 +716,13 @@
             "actual_position": 2,
             "actual_points": 92,
             "without_position": 2,
-            "without_points": 87
+            "without_points": 87,
+            "minutes": 2299,
+            "replacement_ga_per90": 0.21,
+            "replacement_ga": 5.4,
+            "points_added_vs_replacement": 3.4,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 88.6
           },
           {
             "season": "15/16",
@@ -475,7 +731,13 @@
             "actual_position": 2,
             "actual_points": 90,
             "without_position": 3,
-            "without_points": 87
+            "without_points": 87,
+            "minutes": 1520,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 5.0,
+            "points_added_vs_replacement": 1.1,
+            "without_position_vs_replacement": 2,
+            "without_points_vs_replacement": 88.9
           },
           {
             "season": "16/17",
@@ -484,7 +746,13 @@
             "actual_position": 1,
             "actual_points": 93,
             "without_position": 2,
-            "without_points": 89
+            "without_points": 89,
+            "minutes": 1174,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 3.9,
+            "points_added_vs_replacement": 2.6,
+            "without_position_vs_replacement": 1,
+            "without_points_vs_replacement": 90.4
           }
         ]
       },
@@ -494,6 +762,7 @@
         "goals": 63,
         "assists": 12,
         "points_added": 64,
+        "points_added_vs_replacement": 39.0,
         "seasons": [
           {
             "season": "14/15",
@@ -502,7 +771,13 @@
             "actual_position": 7,
             "actual_points": 55,
             "without_position": 15,
-            "without_points": 35
+            "without_points": 35,
+            "minutes": 2586,
+            "replacement_ga_per90": 0.21,
+            "replacement_ga": 6.0,
+            "points_added_vs_replacement": 14.1,
+            "without_position_vs_replacement": 13,
+            "without_points_vs_replacement": 40.9
           },
           {
             "season": "15/16",
@@ -511,7 +786,13 @@
             "actual_position": 5,
             "actual_points": 62,
             "without_position": 9,
-            "without_points": 45
+            "without_points": 45,
+            "minutes": 2777,
+            "replacement_ga_per90": 0.295,
+            "replacement_ga": 9.1,
+            "points_added_vs_replacement": 9.4,
+            "without_position_vs_replacement": 6,
+            "without_points_vs_replacement": 52.6
           },
           {
             "season": "16/17",
@@ -520,7 +801,13 @@
             "actual_position": 7,
             "actual_points": 63,
             "without_position": 13,
-            "without_points": 44
+            "without_points": 44,
+            "minutes": 2464,
+            "replacement_ga_per90": 0.298,
+            "replacement_ga": 8.2,
+            "points_added_vs_replacement": 12.5,
+            "without_position_vs_replacement": 10,
+            "without_points_vs_replacement": 50.5
           },
           {
             "season": "17/18",
@@ -529,7 +816,13 @@
             "actual_position": 16,
             "actual_points": 43,
             "without_position": 17,
-            "without_points": 35
+            "without_points": 35,
+            "minutes": 2137,
+            "replacement_ga_per90": 0.265,
+            "replacement_ga": 6.3,
+            "points_added_vs_replacement": 2.9,
+            "without_position_vs_replacement": 17,
+            "without_points_vs_replacement": 40.1
           }
         ]
       }
@@ -821,18 +1114,21 @@
         "combined_swing": 119.1,
         "laliga_titles": {
           "won": 3,
-          "lost_without": 3
+          "lost_without": 3,
+          "lost_vs_replacement": 3
         },
         "ucl_titles": {
           "won": 1,
           "lost_without": 0,
-          "to_penalties_without": 0
+          "to_penalties_without": 0,
+          "expected_retained_vs_replacement": 1.0
         },
         "ucl_counterfactual": [
           {
             "season": "14/15",
             "actual": "won",
-            "without": "same (won)"
+            "without": "same (won)",
+            "p_title_vs_replacement": 1.0
           },
           {
             "season": "15/16",
@@ -856,12 +1152,14 @@
         "combined_swing": 123.1,
         "laliga_titles": {
           "won": 1,
-          "lost_without": 1
+          "lost_without": 1,
+          "lost_vs_replacement": 1
         },
         "ucl_titles": {
           "won": 3,
           "lost_without": 2,
-          "to_penalties_without": 1
+          "to_penalties_without": 1,
+          "expected_retained_vs_replacement": 0.04
         },
         "ucl_counterfactual": [
           {
@@ -872,24 +1170,400 @@
           {
             "season": "15/16",
             "actual": "won",
-            "without": "out in Quarterfinals"
+            "without": "out in Quarterfinals",
+            "p_title_vs_replacement": 0.032
           },
           {
             "season": "16/17",
             "actual": "won",
-            "without": "out in Quarterfinals"
+            "without": "out in Quarterfinals",
+            "p_title_vs_replacement": 0.0025
           },
           {
             "season": "17/18",
             "actual": "won",
-            "without": "out in Round of 16 (to pens)"
+            "without": "out in Round of 16 (to pens)",
+            "p_title_vs_replacement": 0.0038
           }
         ]
       }
     }
   },
+  "sensitivity": {
+    "method": "Each weighting choice changed one at a time and the headline numbers recomputed (mri/sensitivity.py).",
+    "weights": [
+      {
+        "scenario": "baseline",
+        "description": "Weights as published",
+        "career_goals": {
+          "messi": 391.8,
+          "ronaldo": 410.0
+        },
+        "career_combined": {
+          "messi": 525.0,
+          "ronaldo": 514.6
+        },
+        "career_combined_ci95": {
+          "messi": [
+            515.4,
+            534.3
+          ],
+          "ronaldo": [
+            502.3,
+            526.5
+          ]
+        },
+        "career_combined_leader": "Messi",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 119.1,
+          "ronaldo": 123.1
+        },
+        "window_swing_leader": "Ronaldo"
+      },
+      {
+        "scenario": "assist_0.5",
+        "description": "Assists at 0.5 of a goal",
+        "career_goals": {
+          "messi": 391.8,
+          "ronaldo": 410.0
+        },
+        "career_combined": {
+          "messi": 480.6,
+          "ronaldo": 479.7
+        },
+        "career_combined_ci95": {
+          "messi": [
+            474.2,
+            486.8
+          ],
+          "ronaldo": [
+            471.5,
+            487.6
+          ]
+        },
+        "career_combined_leader": "Messi",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 109.4,
+          "ronaldo": 116.1
+        },
+        "window_swing_leader": "Ronaldo"
+      },
+      {
+        "scenario": "assist_1.0",
+        "description": "Assists equal to goals",
+        "career_goals": {
+          "messi": 391.8,
+          "ronaldo": 410.0
+        },
+        "career_combined": {
+          "messi": 569.4,
+          "ronaldo": 549.5
+        },
+        "career_combined_ci95": {
+          "messi": [
+            556.6,
+            581.7
+          ],
+          "ronaldo": [
+            533.1,
+            565.3
+          ]
+        },
+        "career_combined_leader": "Messi",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 128.8,
+          "ronaldo": 130.1
+        },
+        "window_swing_leader": "Ronaldo"
+      },
+      {
+        "scenario": "penalty_full",
+        "description": "Penalties count as open-play goals",
+        "career_goals": {
+          "messi": 445.0,
+          "ronaldo": 481.4
+        },
+        "career_combined": {
+          "messi": 596.7,
+          "ronaldo": 604.3
+        },
+        "career_combined_ci95": {
+          "messi": [
+            585.7,
+            607.2
+          ],
+          "ronaldo": [
+            589.9,
+            618.2
+          ]
+        },
+        "career_combined_leader": "Ronaldo",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 131.0,
+          "ronaldo": 144.7
+        },
+        "window_swing_leader": "Ronaldo"
+      },
+      {
+        "scenario": "penalty_half",
+        "description": "Penalties count half",
+        "career_goals": {
+          "messi": 410.9,
+          "ronaldo": 435.6
+        },
+        "career_combined": {
+          "messi": 550.7,
+          "ronaldo": 546.8
+        },
+        "career_combined_ci95": {
+          "messi": [
+            540.6,
+            560.4
+          ],
+          "ronaldo": [
+            533.8,
+            559.4
+          ]
+        },
+        "career_combined_leader": "Messi",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 123.4,
+          "ronaldo": 131.1
+        },
+        "window_swing_leader": "Ronaldo"
+      },
+      {
+        "scenario": "flat_competition",
+        "description": "No competition/stage weighting (every goal 1.0)",
+        "career_goals": {
+          "messi": 365.6,
+          "ronaldo": 377.7
+        },
+        "career_combined": {
+          "messi": 490.2,
+          "ronaldo": 474.0
+        },
+        "career_combined_ci95": {
+          "messi": [
+            481.2,
+            498.8
+          ],
+          "ronaldo": [
+            462.7,
+            484.9
+          ]
+        },
+        "career_combined_leader": "Messi",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 108.3,
+          "ronaldo": 97.2
+        },
+        "window_swing_leader": "Messi"
+      },
+      {
+        "scenario": "no_opponent",
+        "description": "No opponent-strength weighting (2014-18 swing only)",
+        "career_goals": {
+          "messi": 391.8,
+          "ronaldo": 410.0
+        },
+        "career_combined": {
+          "messi": 525.0,
+          "ronaldo": 514.6
+        },
+        "career_combined_ci95": {
+          "messi": [
+            515.4,
+            534.3
+          ],
+          "ronaldo": [
+            502.3,
+            526.5
+          ]
+        },
+        "career_combined_leader": "Messi",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 125.4,
+          "ronaldo": 119.8
+        },
+        "window_swing_leader": "Messi"
+      },
+      {
+        "scenario": "no_league_scoring",
+        "description": "No league-scoring adjustment",
+        "career_goals": {
+          "messi": 395.5,
+          "ronaldo": 415.4
+        },
+        "career_combined": {
+          "messi": 529.9,
+          "ronaldo": 521.4
+        },
+        "career_combined_ci95": {
+          "messi": [
+            520.2,
+            539.2
+          ],
+          "ronaldo": [
+            509.0,
+            533.4
+          ]
+        },
+        "career_combined_leader": "Messi",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 119.1,
+          "ronaldo": 123.1
+        },
+        "window_swing_leader": "Ronaldo"
+      },
+      {
+        "scenario": "country_half",
+        "description": "International goals weighted x0.5",
+        "career_goals": {
+          "messi": 365.1,
+          "ronaldo": 374.9
+        },
+        "career_combined": {
+          "messi": 487.6,
+          "ronaldo": 471.4
+        },
+        "career_combined_ci95": {
+          "messi": [
+            478.7,
+            496.1
+          ],
+          "ronaldo": [
+            460.1,
+            482.4
+          ]
+        },
+        "career_combined_leader": "Messi",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 119.1,
+          "ronaldo": 123.1
+        },
+        "window_swing_leader": "Ronaldo"
+      },
+      {
+        "scenario": "country_1.5",
+        "description": "International goals weighted x1.5",
+        "career_goals": {
+          "messi": 418.5,
+          "ronaldo": 445.0
+        },
+        "career_combined": {
+          "messi": 562.4,
+          "ronaldo": 557.8
+        },
+        "career_combined_ci95": {
+          "messi": [
+            552.0,
+            572.4
+          ],
+          "ronaldo": [
+            544.5,
+            570.6
+          ]
+        },
+        "career_combined_leader": "Messi",
+        "career_ci95_overlap": true,
+        "window_swing": {
+          "messi": 119.1,
+          "ronaldo": 123.1
+        },
+        "window_swing_leader": "Ronaldo"
+      }
+    ],
+    "replacement": [
+      {
+        "replacement_quantile": 0.0,
+        "players": {
+          "messi": {
+            "laliga_points_added": 82.0,
+            "laliga_titles_won": 3,
+            "laliga_titles_lost_without": 3,
+            "ucl_titles_won": 1,
+            "ucl_expected_titles_retained": 1.0
+          },
+          "ronaldo": {
+            "laliga_points_added": 74.0,
+            "laliga_titles_won": 1,
+            "laliga_titles_lost_without": 1,
+            "ucl_titles_won": 3,
+            "ucl_expected_titles_retained": 0.0
+          }
+        }
+      },
+      {
+        "replacement_quantile": 0.1,
+        "players": {
+          "messi": {
+            "laliga_points_added": 69.2,
+            "laliga_titles_won": 3,
+            "laliga_titles_lost_without": 3,
+            "ucl_titles_won": 1,
+            "ucl_expected_titles_retained": 1.0
+          },
+          "ronaldo": {
+            "laliga_points_added": 62.5,
+            "laliga_titles_won": 1,
+            "laliga_titles_lost_without": 1,
+            "ucl_titles_won": 3,
+            "ucl_expected_titles_retained": 0.01
+          }
+        }
+      },
+      {
+        "replacement_quantile": 0.25,
+        "players": {
+          "messi": {
+            "laliga_points_added": 61.1,
+            "laliga_titles_won": 3,
+            "laliga_titles_lost_without": 3,
+            "ucl_titles_won": 1,
+            "ucl_expected_titles_retained": 1.0
+          },
+          "ronaldo": {
+            "laliga_points_added": 55.4,
+            "laliga_titles_won": 1,
+            "laliga_titles_lost_without": 1,
+            "ucl_titles_won": 3,
+            "ucl_expected_titles_retained": 0.04
+          }
+        }
+      },
+      {
+        "replacement_quantile": 0.5,
+        "players": {
+          "messi": {
+            "laliga_points_added": 49.9,
+            "laliga_titles_won": 3,
+            "laliga_titles_lost_without": 3,
+            "ucl_titles_won": 1,
+            "ucl_expected_titles_retained": 1.0
+          },
+          "ronaldo": {
+            "laliga_points_added": 45.7,
+            "laliga_titles_won": 1,
+            "laliga_titles_lost_without": 1,
+            "ucl_titles_won": 3,
+            "ucl_expected_titles_retained": 0.11
+          }
+        }
+      }
+    ]
+  },
   "sources": [
-    "Understat (shot data via douglasbc/scraping-understat-dataset)",
+    "Understat (shot data via douglasbc/scraping-understat-dataset; league player tables)",
     "StatsBomb open data",
     "Wikipedia",
     "azminewasi/Lionel-Messi-Club-Goals, azminewasi/Cristiano-Ronaldo-Club-Goals",

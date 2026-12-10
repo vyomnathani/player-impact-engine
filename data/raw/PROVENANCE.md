@@ -76,6 +76,13 @@ These are all-club figures. The model uses the elite-career subset described bel
   each player's own real per-assist distribution; the combined score carries a 95% bootstrap CI to
   quantify that uncertainty (Messi [515.4, 534.3], Ronaldo [502.3, 526.5]).
 
+### `laliga_player_seasons.csv` (La Liga minutes, goals, assists per player-season, 2014/15–2017/18)
+- **Source:** Understat La Liga player tables, fetched June 2026 through `mri.ingest.league_players`
+  and cached locally; `scripts/build_laliga_player_seasons.py` writes the committed subset.
+- Used for the replacement-level baseline (`mri/replacement.py`), which needs minutes played.
+- Cross-check: goals and assists agree with the counts derived from `laliga_shots/` for the
+  players checked (Messi, Ronaldo, Griezmann, Aduriz, Modric; 2014/15 and 2017/18).
+
 ### `league_standings.csv` (big-five final points, 2014/15–2017/18; opponent weighting)
 - **Source:** footballcsv/cache.footballdata (CC0), a mirror of football-data.co.uk match results.
   Points are summed from every match by `scripts/build_league_standings.py`; team names are

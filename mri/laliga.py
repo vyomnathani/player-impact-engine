@@ -97,14 +97,24 @@ def _match_points(gf: int, ga: int) -> int:
     return 3 if gf > ga else (1 if gf == ga else 0)
 
 
-def report(query: str) -> dict:
+def report(query: str, replacement_q: float | None = None) -> dict:
+    """La Liga 2014/15-2017/18 report for one player.
+
+    `added` / `cf_*` remove the player's goals and assists and give the team
+    nothing in their place. `*_vs_replacement` instead credit a replacement-level
+    player (see mri/replacement.py) over the player's minutes; replacement_q sets
+    the replacement level (default replacement.REPLACEMENT_Q, 0 = no replacement).
+    """
+    from . import replacement as rp
+    q = rp.REPLACEMENT_Q if replacement_q is None else replacement_q
     pid, name = resolve(query)
     sh = shots()
     his_all = sh[sh["player_id"] == pid]
     rep = {"name": name, "pid": pid,
            "goals": int(his_all["is_goal"].sum()),
            "assists": int((sh["is_goal"] & (sh["player_assisted"] == name)).sum()),
-           "points_added": 0, "seasons": {}}
+           "points_added": 0, "points_added_vs_replacement": 0.0,
+           "replacement": {"quantile": q, "min_minutes": rp.MIN_MINUTES}, "seasons": {}}
     for season, label in _LABEL.items():
         ss = sh[sh["season"] == season]
         hs = ss[ss["player_id"] == pid]
@@ -118,20 +128,40 @@ def report(query: str) -> dict:
             continue
         his_g = ss[(ss["player_id"] == pid) & ss["is_goal"]].groupby("match_id").size()
         his_a = ss[ss["is_goal"] & (ss["player_assisted"] == name)].groupby("match_id").size()
-        added = 0
-        for _, m in ss.drop_duplicates("match_id").iterrows():
-            if team not in (m["home_team"], m["away_team"]):
-                continue
+        team_matches = [m for _, m in ss.drop_duplicates("match_id").iterrows()
+                        if team in (m["home_team"], m["away_team"])]
+        row = rp.season_row(pid, season)
+        group = rp.position_group(row["position"]) if row else None
+        minutes = row["minutes"] if row else 0
+        rate = rp.replacement_rate(season, group, q) if group else 0.0
+        repl_ga = rate * minutes / 90
+        lam = repl_ga / len(team_matches) if team_matches else 0.0
+        added, added_vr = 0, 0.0
+        for m in team_matches:
             home = m["home_team"] == team
             gf, ga = (m["home_goals"], m["away_goals"]) if home else (m["away_goals"], m["home_goals"])
+            gf, ga = int(gf), int(ga)
             contrib = int(his_g.get(m["match_id"], 0)) + int(his_a.get(m["match_id"], 0))
-            added += _match_points(gf, ga) - _match_points(max(0, gf - contrib), ga)
+            actual = _match_points(gf, ga)
+            added += actual - _match_points(max(0, gf - contrib), ga)
+            added_vr += actual - rp.expected_points(max(0, gf - contrib), ga, lam)
         actual_pos = _pos(pts, gd, team)
         cf_pts = dict(pts)
         cf_pts[team] = pts[team] - added
         cf_pos = _pos(cf_pts, gd, team)
+        vr_pts = dict(pts)
+        vr_pts[team] = pts[team] - added_vr
+        vr_pos = _pos(vr_pts, gd, team)
         rep["points_added"] += added
+        rep["points_added_vs_replacement"] += added_vr
         rep["seasons"][label] = {"team": team, "added": added,
                                  "actual_position": actual_pos, "actual_points": pts[team],
-                                 "cf_position": cf_pos, "cf_points": pts[team] - added}
+                                 "cf_position": cf_pos, "cf_points": pts[team] - added,
+                                 "minutes": minutes, "position_group": group,
+                                 "replacement_ga_per90": round(rate, 3),
+                                 "replacement_ga": round(repl_ga, 1),
+                                 "added_vs_replacement": round(added_vr, 1),
+                                 "cf_position_vs_replacement": vr_pos,
+                                 "cf_points_vs_replacement": round(pts[team] - added_vr, 1)}
+    rep["points_added_vs_replacement"] = round(rep["points_added_vs_replacement"], 1)
     return rep

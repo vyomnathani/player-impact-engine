@@ -55,7 +55,28 @@ def build_positions() -> dict:
     return pos
 
 
-def all_comps(name: str, positions: dict) -> dict | None:
+def ucl_title_prob_vs_replacement(gdf, ties: list[dict], season: str, player_id: str,
+                                  q: float | None = None) -> float:
+    """P(the club still wins the Champions League) when the player's knockout goals
+    are removed and a replacement-level forward plays each leg instead (90 minutes,
+    goals ~ Poisson at the replacement goals-per-90 rate for that La Liga season).
+    Ties are treated as independent; a level tie counts as 0.5. Group-stage goals
+    are not re-simulated."""
+    from . import replacement as rp
+    q = rp.REPLACEMENT_Q if q is None else q
+    start = {v: k for k, v in _SEASON_OF.items()}[season]
+    row = rp.season_row(player_id, start)
+    group = rp.position_group(row["position"]) if row else "F"
+    lam = rp.replacement_rate(start, group, q, goals_only=True)
+    p = 1.0
+    for t in ties:
+        his = cl_results.player_tie_goals(gdf, season, t["stage"], t["opponent"])
+        if his:
+            p *= rp.tie_advance_probability(t["legs"], his, lam, cl_results.tie_result)
+    return p
+
+
+def all_comps(name: str, positions: dict, replacement_q: float | None = None) -> dict | None:
     path = GOAL_LOGS.get(name.lower())
     if not path:
         return None
@@ -66,7 +87,8 @@ def all_comps(name: str, positions: dict) -> dict | None:
     club = "barcelona" if "messi" in name.lower() else "real madrid"
     won = {("barcelona", "14/15"), ("real madrid", "15/16"),
            ("real madrid", "16/17"), ("real madrid", "17/18")}
-    ucl = {}
+    ucl, ucl_vr = {}, {}
+    pid, _ = laliga.resolve(name)
     for season in _SEASONS:
         _, cfpos = cl_results.group_finish(groups, season, club, cl_results.player_group_goals(gdf, season))
         ties = [t for t in cl_results.club_ties(matches, club) if t["season"] == season]
@@ -84,7 +106,10 @@ def all_comps(name: str, positions: dict) -> dict | None:
                     ex = (t["stage"], c)
             cf = (f"out in {ex[0]}" + (" (to pens)" if ex and ex[1] == "PENS" else "")) if ex else f"same ({actual})"
         ucl[season] = (actual, cf)
-    return {"combined_swing": swing["combined_swing"], "ucl": ucl}
+        if actual == "won":
+            ucl_vr[season] = ucl_title_prob_vs_replacement(gdf, ties, season, pid, replacement_q)
+    return {"combined_swing": swing["combined_swing"], "ucl": ucl,
+            "ucl_title_prob_vs_replacement": ucl_vr}
 
 
 def main(argv=None):
@@ -121,12 +146,25 @@ def main(argv=None):
     print(f"{'goals':<26}{reps[0]['goals']:<22}{reps[1]['goals']}")
     print(f"{'assists':<26}{reps[0]['assists']:<22}{reps[1]['assists']}")
     print(f"{'league points added':<26}{reps[0]['points_added']:<22}{reps[1]['points_added']}")
+    print(f"{'  vs replacement':<26}{reps[0]['points_added_vs_replacement']:<22}"
+          f"{reps[1]['points_added_vs_replacement']}")
     print("\nWhere their club finishes WITHOUT them (remove goals+assists, re-rank):")
     for season in _SEASONS:
         cells = []
         for r in reps:
             s = r["seasons"].get(season)
             cells.append(f"{r['seasons'][season]['team'][:10]:<11}{_ord(s['actual_position'])}->{_ord(s['cf_position'])} (+{s['added']})"
+                         if s else "—")
+        print(f"  {season}  {cells[0]:<34}{cells[1]}")
+    q = reps[0]["replacement"]["quantile"]
+    print(f"\n...and with a replacement-level player instead ({int(q * 100)}th percentile of "
+          f"La Liga regulars, goals + assists per 90):")
+    for season in _SEASONS:
+        cells = []
+        for r in reps:
+            s = r["seasons"].get(season)
+            cells.append(f"{s['team'][:10]:<11}{_ord(s['actual_position'])}->"
+                         f"{_ord(s['cf_position_vs_replacement'])} ({s['added_vs_replacement']:+.1f})"
                          if s else "—")
         print(f"  {season}  {cells[0]:<34}{cells[1]}")
 
@@ -149,6 +187,11 @@ def main(argv=None):
         for r, a in zip(reps, alls):
             if a:
                 print(f"  {season} {r['name'].split()[-1]:<9}: {a['ucl'][season][0]} -> {a['ucl'][season][1]}")
+    print("\nUCL titles — chance the club still wins with a replacement-level forward instead:")
+    for r, a in zip(reps, alls):
+        if a and a["ucl_title_prob_vs_replacement"]:
+            cells = ", ".join(f"{s} {p:.1%}" for s, p in a["ucl_title_prob_vs_replacement"].items())
+            print(f"  {r['name'].split()[-1]:<9}: {cells}")
 
 
 if __name__ == "__main__":
